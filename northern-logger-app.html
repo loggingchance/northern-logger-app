@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#141A1E">
+<title>The Northern Logger App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #141A1E;
+  --bg2:       #1E282E;
+  --bg3:       #2C3A42;
+  --bg4:       #3A4B55;
+  --brass:     #C49648;
+  --brass-dk:  #A07830;
+  --brass-lt:  #D4AA60;
+  --cream:     #F2EEE4;
+  --cream2:    #D8D2C4;
+  --muted:     #8A9BA6;
+  --border:    rgba(196,150,72,0.18);
+  --border2:   rgba(196,150,72,0.32);
+  --ff-display: 'Playfair Display', Georgia, serif;
+  --ff-body:   'Source Sans 3', sans-serif;
+  --radius:    10px;
+  --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--ff-body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+.app-header {
+  background: var(--bg);
+  border-bottom: 0.5px solid var(--border2);
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.app-wordmark {
+  font-family: var(--ff-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--brass);
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+.app-wordmark span {
+  display: block;
+  font-family: var(--ff-body);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.header-add-btn {
+  font-family: var(--ff-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  background: none;
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 12px;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+}
+.header-add-btn:hover { color: var(--cream2); border-color: var(--border2); }
+
+/* ── MAIN CONTENT ── */
+.main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+/* ── GET YOUR OWN APP CARD ── */
+.gya-card {
+  margin: 20px 0 0;
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 16px;
+  position: relative;
+  overflow: hidden;
+}
+.gya-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--brass);
+}
+.gya-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 6px;
+}
+.gya-headline {
+  font-family: var(--ff-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.gya-body {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+.gya-tiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.gya-tier {
+  background: var(--bg3);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  border: 0.5px solid var(--border);
+}
+.gya-tier-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--brass);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 3px;
+}
+.gya-tier-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+.gya-tier-price {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cream);
+}
+.gya-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--brass);
+  color: var(--bg);
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 20px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.gya-cta:hover { background: var(--brass-lt); }
+
+/* ── SECTION HEADERS ── */
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin: 28px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--border2);
+}
+
+/* ── TOOL CARDS ── */
+.tool-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tool-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.15s, border-color 0.15s;
+  text-decoration: none;
+}
+.tool-card:hover {
+  background: var(--bg3);
+  border-color: var(--border2);
+}
+.tool-card.active {
+  background: var(--bg3);
+  border-color: var(--brass);
+}
+.tool-info {}
+.tool-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 2px;
+}
+.tool-desc {
+  font-size: 12px;
+  color: var(--muted);
+}
+.tool-chevron {
+  color: var(--brass);
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-left: 12px;
+  transition: transform 0.15s;
+}
+.tool-card:hover .tool-chevron { transform: translateX(2px); }
+
+/* ── CALCULATOR PANELS ── */
+.calc-panel {
+  display: none;
+  margin-top: 2px;
+  background: var(--bg3);
+  border: 0.5px solid var(--brass);
+  border-radius: var(--radius);
+  padding: 20px 18px 22px;
+  animation: slideDown 0.18s ease;
+}
+.calc-panel.open { display: block; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── FORM ELEMENTS ── */
+.field { margin-bottom: 16px; }
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 6px;
+  display: block;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  width: 100%;
+  max-width: 260px;
+}
+.stepper-btn {
+  background: none;
+  border: none;
+  color: var(--brass);
+  font-size: 20px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--ff-body);
+}
+.stepper-btn:hover { background: var(--bg3); }
+.stepper-val {
+  flex: 1;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--cream);
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--ff-body);
+  padding: 0;
+}
+.stepper-unit {
+  font-size: 12px;
+  color: var(--muted);
+  padding-right: 12px;
+  flex-shrink: 0;
+}
+
+.select-field {
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius);
+  color: var(--cream);
+  font-family: var(--ff-body);
+  font-size: 15px;
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.select-field:focus { border-color: var(--brass); }
+
+/* ── RESULTS ── */
+.result-block {
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 18px;
+}
+.result-primary {
+  font-family: var(--ff-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--brass);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.result-unit {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--border);
+}
+.result-item {}
+.result-item-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 2px;
+}
+.result-item-val {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--cream);
+}
+.source-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 14px;
+  line-height: 1.5;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--border);
+}
+
+/* segmented control */
+.seg-control {
+  display: flex;
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.seg-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 4px;
+  cursor: pointer;
+  text-align: center;
+  border-right: 0.5px solid var(--border);
+  transition: background 0.1s, color 0.1s;
+}
+.seg-btn:last-child { border-right: none; }
+.seg-btn.active {
+  background: var(--brass);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+/* results table */
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.result-table th {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+  text-align: right;
+  padding: 5px 8px;
+  border-bottom: 0.5px solid var(--border2);
+}
+.result-table th:first-child { text-align: left; }
+.result-table td {
+  padding: 7px 8px;
+  color: var(--cream2);
+  text-align: right;
+  border-bottom: 0.5px solid var(--border);
+}
+.result-table td:first-child { text-align: left; color: var(--muted); }
+.result-table tr.highlight td { color: var(--cream); font-weight: 600; }
+.result-table tr.highlight td:first-child { color: var(--brass); }
+
+/* ── ABOUT / NELA / FOOTER ── */
+.info-card {
+  background: var(--bg2);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  margin-bottom: 8px;
+}
+.info-card h3 {
+  font-family: var(--ff-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.info-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 8px;
+}
+.info-card p:last-child { margin-bottom: 0; }
+.info-link {
+  color: var(--brass);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+.info-link:hover { color: var(--brass-lt); }
+.nela-btn {
+  display: block;
+  background: var(--bg3);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+.nela-btn:hover { border-color: var(--brass); background: var(--bg4); }
+.nela-btn-label { font-size: 14px; font-weight: 500; color: var(--cream); }
+.nela-btn-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.nela-arrow { color: var(--brass); font-size: 16px; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--bg);
+  border-top: 0.5px solid var(--border2);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 100;
+}
+.nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px 10px;
+  cursor: pointer;
+  gap: 3px;
+  background: none;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-icon {
+  font-size: 19px;
+  line-height: 1;
+}
+.nav-label {
+  font-family: var(--ff-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.nav-tab.active .nav-label { color: var(--brass); }
+.nav-tab.active .nav-icon { filter: sepia(1) saturate(3) hue-rotate(5deg); }
+
+/* ── PAGES ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── HOME HERO ── */
+.home-hero {
+  padding: 24px 0 6px;
+  border-bottom: 0.5px solid var(--border);
+  margin-bottom: 4px;
+}
+.home-hero-title {
+  font-family: var(--ff-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+.home-hero-title em {
+  font-style: normal;
+  color: var(--brass);
+}
+.home-hero-sub {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* add to home screen modal */
+.ath-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 200;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+.ath-overlay.open { display: flex; }
+.ath-sheet {
+  background: var(--bg2);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px 28px;
+  width: 100%;
+  max-width: 480px;
+}
+.ath-title {
+  font-family: var(--ff-display);
+  font-size: 18px;
+  color: var(--cream);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.ath-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.ath-os { margin-bottom: 16px; }
+.ath-os-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 8px;
+}
+.ath-step {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+.ath-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brass);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ath-step-text { font-size: 13px; color: var(--cream2); line-height: 1.5; }
+.ath-close {
+  display: block;
+  width: 100%;
+  background: var(--brass);
+  color: var(--bg);
+  border: none;
+  border-radius: 20px;
+  font-family: var(--ff-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px;
+  margin-top: 18px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="app-wordmark">
+      The Northern Logger App
+      <span>Northeast Forests, LLC</span>
+    </div>
+    <button class="header-add-btn" onclick="document.getElementById('ath').classList.add('open')">+ Home screen</button>
+  </div>
+</header>
+
+<!-- ADD TO HOME SCREEN MODAL -->
+<div class="ath-overlay" id="ath" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="ath-sheet">
+    <p class="ath-title">Add to home screen</p>
+    <p class="ath-sub">Use this app like a native app — no download required.</p>
+    <div class="ath-os">
+      <p class="ath-os-label">iPhone (Safari)</p>
+      <div class="ath-step"><div class="ath-step-num">1</div><div class="ath-step-text">Open this page in Safari</div></div>
+      <div class="ath-step"><div class="ath-step-num">2</div><div class="ath-step-text">Tap the Share button (box with arrow) at the bottom</div></div>
+      <div class="ath-step"><div class="ath-step-num">3</div><div class="ath-step-text">Scroll down and tap "Add to Home Screen"</div></div>
+    </div>
+    <div class="ath-os">
+      <p class="ath-os-label">Android (Chrome)</p>
+      <div class="ath-step"><div class="ath-step-num">1</div><div class="ath-step-text">Open this page in Chrome</div></div>
+      <div class="ath-step"><div class="ath-step-num">2</div><div class="ath-step-text">Tap the menu (⋮) in the top-right corner</div></div>
+      <div class="ath-step"><div class="ath-step-num">3</div><div class="ath-step-text">Tap "Add to Home screen"</div></div>
+    </div>
+    <button class="ath-close" onclick="document.getElementById('ath').classList.remove('open')">Got it</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ══ HOME PAGE ══ -->
+  <div class="page active" id="page-home">
+
+    <div class="home-hero">
+      <h1 class="home-hero-title">The Northern<br><em>Logger App</em></h1>
+      <p class="home-hero-sub">Calculators, converters &amp; reference tools for logging and forest products professionals.</p>
+    </div>
+
+    <!-- GET YOUR OWN APP -->
+    <div class="gya-card">
+      <p class="gya-eyebrow">Custom branded field tools</p>
+      <p class="gya-headline">Your name. Your brand. Your app.</p>
+      <p class="gya-body">Put your organization's name on a mobile field tool built for the logging and forest products industry. Choose any or all of the calculators in this app — delivered under your brand, in your colors, on your domain.</p>
+      <div class="gya-tiers">
+        <div class="gya-tier">
+          <p class="gya-tier-label">Single license</p>
+          <p class="gya-tier-desc">Your branding, domain, and contact information.</p>
+          <p class="gya-tier-price">From $2,500</p>
+        </div>
+        <div class="gya-tier">
+          <p class="gya-tier-label">Association / agency</p>
+          <p class="gya-tier-desc">Supply a branded tool to your membership or workforce.</p>
+          <p class="gya-tier-price">Contact for quote</p>
+        </div>
+      </div>
+      <a class="gya-cta" href="mailto:steve@northeastforests.com?subject=Custom%20Northern%20Logger%20App%20inquiry">Start a conversation ↗</a>
+    </div>
+
+    <!-- WOOD -->
+    <div class="section-label">Wood</div>
+    <div class="tool-grid">
+      <div class="tool-card" onclick="toggleCalc('log-volumes')">
+        <div class="tool-info"><div class="tool-name">Log volumes</div><div class="tool-desc">Board feet by log rule</div></div>
+        <span class="tool-chevron" id="chev-log-volumes">›</span>
+      </div>
+      <div class="calc-panel" id="calc-log-volumes">
+        <!-- Log Volumes Calculator -->
+        <div class="field">
+          <label class="field-label">Log rule</label>
+          <div class="seg-control">
+            <button class="seg-btn active" onclick="setRule('Doyle',this)">Doyle</button>
+            <button class="seg-btn" onclick="setRule('Scribner',this)">Scribner</button>
+            <button class="seg-btn" onclick="setRule('Intl',this)">Intl ¼"</button>
+            <button class="seg-btn" onclick="setRule('Vermont',this)">Vermont</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Log length</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('lv-len',-1,8,32)">−</button>
+            <input class="stepper-val" id="lv-len" type="number" value="16" min="8" max="32" oninput="calcLogVol()">
+            <span class="stepper-unit">feet</span>
+            <button class="stepper-btn" onclick="stepVal('lv-len',1,8,32)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Small-end diameter (inside bark)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('lv-dia',-1,5,30)">−</button>
+            <input class="stepper-val" id="lv-dia" type="number" value="12" min="5" max="30" oninput="calcLogVol()">
+            <span class="stepper-unit">inches</span>
+            <button class="stepper-btn" onclick="stepVal('lv-dia',1,5,30)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="lv-result">—</div>
+          <div class="result-unit">board feet</div>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-item-label">Rule</div><div class="result-item-val" id="lv-rule-disp">Doyle</div></div>
+            <div class="result-item"><div class="result-item-label">MBF</div><div class="result-item-val" id="lv-mbf">—</div></div>
+          </div>
+        </div>
+        <div class="source-note">Doyle: (D−4)²×L/16 &nbsp;|&nbsp; Scribner Decimal C tables &nbsp;|&nbsp; International ¼" formula &nbsp;|&nbsp; Vermont rule</div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('log-prices')">
+        <div class="tool-info"><div class="tool-name">Log rule prices</div><div class="tool-desc">Compare two rules &amp; values</div></div>
+        <span class="tool-chevron" id="chev-log-prices">›</span>
+      </div>
+      <div class="calc-panel" id="calc-log-prices">
+        <div class="field">
+          <label class="field-label">Log length</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('lp-len',-1,8,32)">−</button>
+            <input class="stepper-val" id="lp-len" type="number" value="16" min="8" max="32" oninput="calcLogPrices()">
+            <span class="stepper-unit">feet</span>
+            <button class="stepper-btn" onclick="stepVal('lp-len',1,8,32)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Small-end diameter</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('lp-dia',-1,5,30)">−</button>
+            <input class="stepper-val" id="lp-dia" type="number" value="14" min="5" max="30" oninput="calcLogPrices()">
+            <span class="stepper-unit">inches</span>
+            <button class="stepper-btn" onclick="stepVal('lp-dia',1,5,30)">+</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0">
+          <div class="field">
+            <label class="field-label">Rule 1</label>
+            <select class="select-field" id="lp-rule1" onchange="calcLogPrices()">
+              <option value="Doyle">Doyle</option>
+              <option value="Scribner">Scribner</option>
+              <option value="Intl" selected>Intl ¼"</option>
+              <option value="Vermont">Vermont</option>
+            </select>
+            <div style="margin-top:8px;display:flex;align-items:center;gap:6px">
+              <span style="color:var(--muted);font-size:13px">$</span>
+              <input type="number" id="lp-price1" value="650" min="0" step="10"
+                style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:15px;padding:8px 12px;width:100%;outline:none"
+                oninput="calcLogPrices()">
+              <span style="color:var(--muted);font-size:11px">/MBF</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Rule 2</label>
+            <select class="select-field" id="lp-rule2" onchange="calcLogPrices()">
+              <option value="Doyle">Doyle</option>
+              <option value="Scribner" selected>Scribner</option>
+              <option value="Intl">Intl ¼"</option>
+              <option value="Vermont">Vermont</option>
+            </select>
+            <div style="margin-top:8px;display:flex;align-items:center;gap:6px">
+              <span style="color:var(--muted);font-size:13px">$</span>
+              <input type="number" id="lp-price2" value="550" min="0" step="10"
+                style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:15px;padding:8px 12px;width:100%;outline:none"
+                oninput="calcLogPrices()">
+              <span style="color:var(--muted);font-size:11px">/MBF</span>
+            </div>
+          </div>
+        </div>
+        <div class="result-block" style="margin-top:14px">
+          <table class="result-table">
+            <thead><tr><th>Rule</th><th>BF</th><th>MBF</th><th>Log value</th></tr></thead>
+            <tbody id="lp-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('cord-weight')">
+        <div class="tool-info"><div class="tool-name">Cord weight</div><div class="tool-desc">Calculate cordwood weight in tons</div></div>
+        <span class="tool-chevron" id="chev-cord-weight">›</span>
+      </div>
+      <div class="calc-panel" id="calc-cord-weight">
+        <div class="field">
+          <label class="field-label">Species</label>
+          <select class="select-field" id="cw-species" onchange="calcCordWeight()">
+            <option value="4300">Ash, white — 4,300 lbs/cord</option>
+            <option value="3900">Aspen — 3,900 lbs/cord</option>
+            <option value="3800">Basswood — 3,800 lbs/cord</option>
+            <option value="4900">Beech — 4,900 lbs/cord</option>
+            <option value="5100">Birch, yellow — 5,100 lbs/cord</option>
+            <option value="4500">Birch, white — 4,500 lbs/cord</option>
+            <option value="3300">Cedar, red — 3,300 lbs/cord</option>
+            <option value="2500">Cedar, N. white — 2,500 lbs/cord</option>
+            <option value="4000">Cherry, black — 4,000 lbs/cord</option>
+            <option value="4400">Cottonwood — 4,400 lbs/cord</option>
+            <option value="5000">Elm — 5,000 lbs/cord</option>
+            <option value="3800">Fir, balsam — 3,800 lbs/cord</option>
+            <option value="4500">Hemlock — 4,500 lbs/cord</option>
+            <option value="5700">Hickory — 5,700 lbs/cord</option>
+            <option value="5200">Locust, black — 5,200 lbs/cord</option>
+            <option value="5300">Maple, hard — 5,300 lbs/cord</option>
+            <option value="4300">Maple, soft — 4,300 lbs/cord</option>
+            <option value="5700">Oak, red — 5,700 lbs/cord</option>
+            <option value="5600">Oak, white — 5,600 lbs/cord</option>
+            <option value="3800">Pine, red — 3,800 lbs/cord</option>
+            <option value="3200" selected>Pine, white — 3,200 lbs/cord</option>
+            <option value="3400">Poplar, yellow — 3,400 lbs/cord</option>
+            <option value="3000">Spruce — 3,000 lbs/cord</option>
+            <option value="4700">Sycamore — 4,700 lbs/cord</option>
+            <option value="4200">Tamarack — 4,200 lbs/cord</option>
+            <option value="5200">Walnut, black — 5,200 lbs/cord</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">Number of cords</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('cw-cords',-1,0.5,500)">−</button>
+            <input class="stepper-val" id="cw-cords" type="number" value="10" min="0.5" step="0.5" oninput="calcCordWeight()">
+            <span class="stepper-unit">cords</span>
+            <button class="stepper-btn" onclick="stepValF('cw-cords',1,0.5,500)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="cw-tons">—</div>
+          <div class="result-unit">tons</div>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-item-label">Tons/cord</div><div class="result-item-val" id="cw-tonscord">—</div></div>
+            <div class="result-item"><div class="result-item-label">Lbs/cord</div><div class="result-item-val" id="cw-lbscord">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('lumber-tally')">
+        <div class="tool-info"><div class="tool-name">Lumber tally</div><div class="tool-desc">Summarize board foot totals</div></div>
+        <span class="tool-chevron" id="chev-lumber-tally">›</span>
+      </div>
+      <div class="calc-panel" id="calc-lumber-tally">
+        <div class="field">
+          <label class="field-label">Lumber thickness</label>
+          <div class="seg-control">
+            <button class="seg-btn" onclick="setThick(0.5,this)">2/4</button>
+            <button class="seg-btn active" onclick="setThick(1.0,this)">4/4</button>
+            <button class="seg-btn" onclick="setThick(1.25,this)">5/4</button>
+            <button class="seg-btn" onclick="setThick(1.5,this)">6/4</button>
+            <button class="seg-btn" onclick="setThick(2.0,this)">8/4</button>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;margin-top:4px">Enter number of boards for each dimension</p>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead>
+              <tr>
+                <th style="color:var(--brass);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 6px;text-align:left;border-bottom:0.5px solid var(--border2)">Length</th>
+                <th style="color:var(--brass);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 6px;text-align:center;border-bottom:0.5px solid var(--border2)">2"</th>
+                <th style="color:var(--brass);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 6px;text-align:center;border-bottom:0.5px solid var(--border2)">4"</th>
+                <th style="color:var(--brass);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 6px;text-align:center;border-bottom:0.5px solid var(--border2)">6"</th>
+                <th style="color:var(--brass);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 6px;text-align:center;border-bottom:0.5px solid var(--border2)">8"</th>
+                <th style="color:var(--brass);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 6px;text-align:center;border-bottom:0.5px solid var(--border2)">10"</th>
+                <th style="color:var(--brass);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:5px 6px;text-align:center;border-bottom:0.5px solid var(--border2)">12"</th>
+              </tr>
+            </thead>
+            <tbody id="tally-tbody"></tbody>
+          </table>
+        </div>
+        <div class="result-block" style="margin-top:14px">
+          <div class="result-primary" id="lt-total">0</div>
+          <div class="result-unit">board feet</div>
+          <div class="source-note" style="margin-top:10px;padding-top:10px">BF = Thickness (in) × Width (in) × Length (ft) ÷ 12</div>
+        </div>
+        <button onclick="clearTally()" style="margin-top:10px;background:none;border:0.5px solid var(--border2);border-radius:20px;color:var(--muted);font-family:var(--ff-body);font-size:12px;padding:6px 14px;cursor:pointer">Clear tally</button>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('thrown-cords')">
+        <div class="tool-info"><div class="tool-name">Split firewood loads</div><div class="tool-desc">Thrown load size in cords</div></div>
+        <span class="tool-chevron" id="chev-thrown-cords">›</span>
+      </div>
+      <div class="calc-panel" id="calc-thrown-cords">
+        <div class="field">
+          <label class="field-label">Firewood length</label>
+          <div class="seg-control">
+            <button class="seg-btn" onclick="setWoodLen(12,this)">12"</button>
+            <button class="seg-btn active" onclick="setWoodLen(16,this)">16"</button>
+            <button class="seg-btn" onclick="setWoodLen(24,this)">24"</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Box length</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('tc-len',-1,4,40)">−</button>
+            <input class="stepper-val" id="tc-len" type="number" value="16" min="4" step="1" oninput="calcThrownCords()">
+            <span class="stepper-unit">feet</span>
+            <button class="stepper-btn" onclick="stepValF('tc-len',1,4,40)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Box width</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('tc-wid',-1,2,20)">−</button>
+            <input class="stepper-val" id="tc-wid" type="number" value="6" min="2" step="1" oninput="calcThrownCords()">
+            <span class="stepper-unit">feet</span>
+            <button class="stepper-btn" onclick="stepValF('tc-wid',1,2,20)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Box height</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('tc-hgt',-1,1,15)">−</button>
+            <input class="stepper-val" id="tc-hgt" type="number" value="5" min="1" step="1" oninput="calcThrownCords()">
+            <span class="stepper-unit">feet</span>
+            <button class="stepper-btn" onclick="stepValF('tc-hgt',1,1,15)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="tc-result">—</div>
+          <div class="result-unit">cords in load</div>
+          <div class="source-note">Source: State of Maine Thrown Cord Firewood Study</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('cubic-volumes')">
+        <div class="tool-info"><div class="tool-name">Cubic volumes</div><div class="tool-desc">Convert cubic feet, cords &amp; cunits</div></div>
+        <span class="tool-chevron" id="chev-cubic-volumes">›</span>
+      </div>
+      <div class="calc-panel" id="calc-cubic-volumes">
+        <div class="field">
+          <label class="field-label">Enter amount</label>
+          <input type="number" id="cv-amount" value="100" min="0" step="1"
+            style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:18px;font-weight:500;padding:10px 14px;width:100%;max-width:200px;outline:none"
+            oninput="calcCubicVol()">
+        </div>
+        <div class="field">
+          <label class="field-label">Units</label>
+          <div class="seg-control">
+            <button class="seg-btn active" onclick="setCubicUnit('cuft',this)">Cu ft</button>
+            <button class="seg-btn" onclick="setCubicUnit('rough',this)">Rough cords</button>
+            <button class="seg-btn" onclick="setCubicUnit('peeled',this)">Peeled cords</button>
+            <button class="seg-btn" onclick="setCubicUnit('cunits',this)">Cunits</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <table class="result-table">
+            <thead><tr><th>Unit</th><th>Value</th></tr></thead>
+            <tbody id="cv-tbody"></tbody>
+          </table>
+        </div>
+        <div class="source-note">1 rough cord = 90 cu ft &nbsp;|&nbsp; 1 peeled cord ≈ 79 cu ft &nbsp;|&nbsp; 1 cunit = 100 cu ft</div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('log-rule-conv')">
+        <div class="tool-info"><div class="tool-name">Log rule conversions</div><div class="tool-desc">Convert between rules by diameter class</div></div>
+        <span class="tool-chevron" id="chev-log-rule-conv">›</span>
+      </div>
+      <div class="calc-panel" id="calc-log-rule-conv">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field">
+            <label class="field-label">From rule</label>
+            <select class="select-field" id="lrc-from" onchange="calcLogRuleConv()">
+              <option value="Doyle">Doyle</option>
+              <option value="Scribner">Scribner</option>
+              <option value="Intl" selected>Intl ¼"</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">To rule</label>
+            <select class="select-field" id="lrc-to" onchange="calcLogRuleConv()">
+              <option value="Doyle">Doyle</option>
+              <option value="Scribner" selected>Scribner</option>
+              <option value="Intl">Intl ¼"</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Diameter range</label>
+          <select class="select-field" id="lrc-dia" onchange="calcLogRuleConv()">
+            <option value="8-10">8–10"</option>
+            <option value="8-13">8–13"</option>
+            <option value="10-13">10–13"</option>
+            <option value="14-16">14–16"</option>
+            <option value="14-20">14–20"</option>
+            <option value="14-24" selected>14–24"</option>
+            <option value="20-30">20–30"</option>
+            <option value="30-40">30–40"</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">Volume (MBF, original rule)</label>
+          <input type="number" id="lrc-vol" value="10" min="0" step="0.1"
+            style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:18px;font-weight:500;padding:10px 14px;width:100%;max-width:200px;outline:none"
+            oninput="calcLogRuleConv()">
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="lrc-result">—</div>
+          <div class="result-unit" id="lrc-unit">MBF converted</div>
+          <div class="source-note">Conversion factors are approximate and vary by diameter. Differences between log rules are not linear.</div>
+        </div>
+      </div>
+
+    </div><!-- /tool-grid wood -->
+
+    <!-- FORESTS -->
+    <div class="section-label">Forests</div>
+    <div class="tool-grid">
+      <div class="tool-card" onclick="showPage('page-forests')">
+        <div class="tool-info"><div class="tool-name">Timber volumes, growth, stems &amp; more</div><div class="tool-desc">7 forest calculators</div></div>
+        <span class="tool-chevron">›</span>
+      </div>
+    </div>
+
+    <!-- ROADS & BMPS -->
+    <div class="section-label">Roads &amp; BMPs</div>
+    <div class="tool-grid">
+      <div class="tool-card" onclick="showPage('page-roads')">
+        <div class="tool-info"><div class="tool-name">Culverts, bridges, drainage &amp; more</div><div class="tool-desc">7 road &amp; BMP calculators</div></div>
+        <span class="tool-chevron">›</span>
+      </div>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="section-label">Finance</div>
+    <div class="tool-grid">
+      <div class="tool-card" onclick="showPage('page-finance')">
+        <div class="tool-info"><div class="tool-name">Loan comparison &amp; retirement savings</div><div class="tool-desc">2 finance calculators</div></div>
+        <span class="tool-chevron">›</span>
+      </div>
+    </div>
+
+    <!-- PRODUCTIVITY -->
+    <div class="section-label">Productivity</div>
+    <div class="tool-grid">
+      <div class="tool-card" onclick="showPage('page-productivity')">
+        <div class="tool-info"><div class="tool-name">Forwarder &amp; grapple skidder</div><div class="tool-desc">2 productivity calculators</div></div>
+        <span class="tool-chevron">›</span>
+      </div>
+    </div>
+
+    <!-- NELA HOME CARD -->
+    <div class="section-label">Northeastern Loggers' Association</div>
+    <div style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:6px;position:relative">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--brass)"></div>
+      <div style="padding:18px 18px 14px;border-bottom:0.5px solid var(--border)">
+        <p style="font-size:10px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--brass);margin-bottom:6px">This app is brought to you in partnership with</p>
+        <h3 style="font-family:var(--ff-display);font-size:18px;font-weight:700;color:var(--cream);margin-bottom:8px;line-height:1.25">Northeastern Loggers' Association</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65">NELA represents nearly 2,000 members of the Northeast and Lake States' logging and forest products community. Publisher of <em style="color:var(--cream2)">The Northern Logger &amp; Timber Processor</em> since 1952 — and the home base of the Northeastern Forest Products Equipment Exposition.</p>
+      </div>
+      <div style="padding:10px 12px">
+        <a href="https://northernlogger.com" class="nela-btn">
+          <div><div class="nela-btn-label">northernlogger.com</div><div class="nela-btn-sub">News, membership &amp; resources</div></div>
+          <span class="nela-arrow">↗</span>
+        </a>
+        <a href="mailto:kristin@northernlogger.com" class="nela-btn">
+          <div><div class="nela-btn-label">Contact Kristin Armendola</div><div class="nela-btn-sub">Executive Director · kristin@northernlogger.com</div></div>
+          <span class="nela-arrow">↗</span>
+        </a>
+        <a href="tel:3153693078" class="nela-btn">
+          <div><div class="nela-btn-label">Call NELA</div><div class="nela-btn-sub">(315) 369-3078 · PO Box 69, Old Forge, NY</div></div>
+          <span class="nela-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+  </div><!-- /page-home -->
+
+  <!-- ══ FORESTS PAGE ══ -->
+  <div class="page" id="page-forests">
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 0 12px;border-bottom:0.5px solid var(--border);margin-bottom:4px">
+      <button onclick="showPage('page-home')" style="background:none;border:none;color:var(--brass);font-size:22px;cursor:pointer;line-height:1;padding:0">‹</button>
+      <h2 style="font-family:var(--ff-display);font-size:20px;font-weight:600;color:var(--cream)">Forests</h2>
+    </div>
+    <div class="tool-grid">
+
+      <div class="tool-card" onclick="toggleCalc('timber-vol')">
+        <div class="tool-info"><div class="tool-name">Timber volumes per acre</div><div class="tool-desc">MBF by size class — FC 78</div></div>
+        <span class="tool-chevron" id="chev-timber-vol">›</span>
+      </div>
+      <div class="calc-panel" id="calc-timber-vol">
+        <div class="field">
+          <label class="field-label">Log rule</label>
+          <div class="seg-control">
+            <button class="seg-btn active" onclick="setTimberRule('Doyle',this)">Doyle</button>
+            <button class="seg-btn" onclick="setTimberRule('Scribner',this)">Scribner</button>
+            <button class="seg-btn" onclick="setTimberRule('Intl',this)">Intl ¼"</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Size class</label>
+          <div class="seg-control">
+            <button class="seg-btn active" onclick="setTimberClass('light',this)">Light (14" avg)</button>
+            <button class="seg-btn" onclick="setTimberClass('medium',this)">Medium (18")</button>
+            <button class="seg-btn" onclick="setTimberClass('heavy',this)">Heavy (22")</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Basal area per acre (sq ft)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('tv-ba',-5,5,100)">−</button>
+            <input class="stepper-val" id="tv-ba" type="number" value="60" min="5" max="100" step="5" oninput="calcTimberVol()">
+            <span class="stepper-unit">sq ft/ac</span>
+            <button class="stepper-btn" onclick="stepVal('tv-ba',5,5,100)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Average height (16-ft logs)</label>
+          <div class="seg-control">
+            <button class="seg-btn" onclick="setTimberHt(1,this)">1</button>
+            <button class="seg-btn" onclick="setTimberHt(1.5,this)">1.5</button>
+            <button class="seg-btn active" onclick="setTimberHt(2,this)">2</button>
+            <button class="seg-btn" onclick="setTimberHt(2.5,this)">2.5</button>
+            <button class="seg-btn" onclick="setTimberHt(3,this)">3</button>
+            <button class="seg-btn" onclick="setTimberHt(3.5,this)">3.5</button>
+            <button class="seg-btn" onclick="setTimberHt(4,this)">4</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="tv-result">—</div>
+          <div class="result-unit">MBF per acre</div>
+          <div class="source-note">Form Class 78 — add/subtract 3% per FC unit above or below 78.<br>Source: Bick's Northern Tree, Timber and Woody Biomass Volume Tables</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('tons-acre')">
+        <div class="tool-info"><div class="tool-name">Timber tons per acre</div><div class="tool-desc">Whole-tree biomass by species type</div></div>
+        <span class="tool-chevron" id="chev-tons-acre">›</span>
+      </div>
+      <div class="calc-panel" id="calc-tons-acre">
+        <div class="field">
+          <label class="field-label">Species type</label>
+          <div class="seg-control">
+            <button class="seg-btn active" onclick="setTonsSpecies('hardwood',this)">Hardwoods</button>
+            <button class="seg-btn" onclick="setTonsSpecies('softwood',this)">Softwoods</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Basal area per acre (sq ft)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('ta-ba',-10,30,100)">−</button>
+            <input class="stepper-val" id="ta-ba" type="number" value="80" min="30" max="100" step="10" oninput="calcTonsAcre()">
+            <span class="stepper-unit">sq ft/ac</span>
+            <button class="stepper-btn" onclick="stepVal('ta-ba',10,30,100)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Total tree height</label>
+          <div class="seg-control">
+            <button class="seg-btn" onclick="setTonsHt(30,this)">30'</button>
+            <button class="seg-btn active" onclick="setTonsHt(50,this)">50'</button>
+            <button class="seg-btn" onclick="setTonsHt(65,this)">65'</button>
+            <button class="seg-btn" onclick="setTonsHt(80,this)">80'</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Truck load size</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('ta-load',-5,10,40)">−</button>
+            <input class="stepper-val" id="ta-load" type="number" value="25" min="10" max="40" step="5" oninput="calcTonsAcre()">
+            <span class="stepper-unit">tons</span>
+            <button class="stepper-btn" onclick="stepVal('ta-load',5,10,40)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="ta-result">—</div>
+          <div class="result-unit">tons per acre</div>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-item-label">Loads/acre</div><div class="result-item-val" id="ta-loads">—</div></div>
+          </div>
+          <div class="source-note">Source: Douglas Montieth's Whole Tree Weight Tables for New York</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('tree-growth')">
+        <div class="tool-info"><div class="tool-name">Tree growth rates</div><div class="tool-desc">Annual diameter increment from rings</div></div>
+        <span class="tool-chevron" id="chev-tree-growth">›</span>
+      </div>
+      <div class="calc-panel" id="calc-tree-growth">
+        <div class="field">
+          <label class="field-label">Tree DBH (inches)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('tg-dbh',-1,4,22)">−</button>
+            <input class="stepper-val" id="tg-dbh" type="number" value="16" min="4" max="22" oninput="calcTreeGrowth()">
+            <span class="stepper-unit">inches</span>
+            <button class="stepper-btn" onclick="stepVal('tg-dbh',1,4,22)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Growth rings per inch</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('tg-rings',-1,1,20)">−</button>
+            <input class="stepper-val" id="tg-rings" type="number" value="10" min="1" max="20" oninput="calcTreeGrowth()">
+            <span class="stepper-unit">rings/in</span>
+            <button class="stepper-btn" onclick="stepVal('tg-rings',1,1,20)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="tg-result">—</div>
+          <div class="result-unit">inches diameter growth per year</div>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-item-label">Years to current DBH</div><div class="result-item-val" id="tg-years">—</div></div>
+            <div class="result-item"><div class="result-item-label">Gain in 10 years</div><div class="result-item-val" id="tg-10yr">—</div></div>
+          </div>
+          <div class="source-note">Growth rates can be applied to BA, cords, tons, MBF etc. by multiplying rate × good stock.<br>Source: Burl Ashley's USFS Reference Handbook for Foresters</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('ba-stems')">
+        <div class="tool-info"><div class="tool-name">Stems per acre</div><div class="tool-desc">Estimate tree stems from BA &amp; DBH</div></div>
+        <span class="tool-chevron" id="chev-ba-stems">›</span>
+      </div>
+      <div class="calc-panel" id="calc-ba-stems">
+        <div class="field">
+          <label class="field-label">Basal area per acre (sq ft)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('bs-ba',-10,10,100)">−</button>
+            <input class="stepper-val" id="bs-ba" type="number" value="80" min="10" max="100" step="10" oninput="calcBAStems()">
+            <span class="stepper-unit">sq ft/ac</span>
+            <button class="stepper-btn" onclick="stepVal('bs-ba',10,10,100)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Average DBH (inches)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('bs-dbh',-2,3,24)">−</button>
+            <input class="stepper-val" id="bs-dbh" type="number" value="12" min="3" max="24" step="2" oninput="calcBAStems()">
+            <span class="stepper-unit">inches</span>
+            <button class="stepper-btn" onclick="stepVal('bs-dbh',2,3,24)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="bs-result">—</div>
+          <div class="result-unit">trees per acre</div>
+          <div class="source-note">Source: Burl Ashley's USFS Reference Handbook for Foresters</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('plantation')">
+        <div class="tool-info"><div class="tool-name">Plantation trees</div><div class="tool-desc">Trees required for planting</div></div>
+        <span class="tool-chevron" id="chev-plantation">›</span>
+      </div>
+      <div class="calc-panel" id="calc-plantation">
+        <div class="field">
+          <label class="field-label">Number of acres</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('pl-acres',-1,0.1,500)">−</button>
+            <input class="stepper-val" id="pl-acres" type="number" value="5" min="0.1" step="1" oninput="calcPlantation()">
+            <span class="stepper-unit">acres</span>
+            <button class="stepper-btn" onclick="stepValF('pl-acres',1,0.1,500)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Row spacing (feet)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('pl-row',-1,4,30)">−</button>
+            <input class="stepper-val" id="pl-row" type="number" value="10" min="4" max="30" oninput="calcPlantation()">
+            <span class="stepper-unit">feet</span>
+            <button class="stepper-btn" onclick="stepVal('pl-row',1,4,30)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Tree spacing in row (feet)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('pl-tree',-1,4,30)">−</button>
+            <input class="stepper-val" id="pl-tree" type="number" value="8" min="4" max="30" oninput="calcPlantation()">
+            <span class="stepper-unit">feet</span>
+            <button class="stepper-btn" onclick="stepVal('pl-tree',1,4,30)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="pl-result">—</div>
+          <div class="result-unit">trees required</div>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-item-label">Trees/acre</div><div class="result-item-val" id="pl-peracre">—</div></div>
+            <div class="result-item"><div class="result-item-label">Spacing</div><div class="result-item-val" id="pl-spacing-disp">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('seedling')">
+        <div class="tool-info"><div class="tool-name">Seedling spacing</div><div class="tool-desc">Spacing from tree count &amp; acreage</div></div>
+        <span class="tool-chevron" id="chev-seedling">›</span>
+      </div>
+      <div class="calc-panel" id="calc-seedling">
+        <div class="field">
+          <label class="field-label">Number of acres</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('sd-acres',-1,0.1,500)">−</button>
+            <input class="stepper-val" id="sd-acres" type="number" value="5" min="0.1" step="1" oninput="calcSeedling()">
+            <span class="stepper-unit">acres</span>
+            <button class="stepper-btn" onclick="stepValF('sd-acres',1,0.1,500)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Number of trees</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('sd-trees',-100,100,100000)">−</button>
+            <input class="stepper-val" id="sd-trees" type="number" value="2200" min="100" step="100" oninput="calcSeedling()">
+            <span class="stepper-unit">trees</span>
+            <button class="stepper-btn" onclick="stepVal('sd-trees',100,100,100000)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="sd-result">—</div>
+          <div class="result-unit">feet spacing (square)</div>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-item-label">Trees/acre</div><div class="result-item-val" id="sd-peracre">—</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /page-forests -->
+
+  <!-- ══ ROADS PAGE ══ -->
+  <div class="page" id="page-roads">
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 0 12px;border-bottom:0.5px solid var(--border);margin-bottom:4px">
+      <button onclick="showPage('page-home')" style="background:none;border:none;color:var(--brass);font-size:22px;cursor:pointer;line-height:1;padding:0">‹</button>
+      <h2 style="font-family:var(--ff-display);font-size:20px;font-weight:600;color:var(--cream)">Roads &amp; BMPs</h2>
+    </div>
+    <div class="tool-grid">
+
+      <div class="tool-card" onclick="toggleCalc('bmp-drain')">
+        <div class="tool-info"><div class="tool-name">BMP drainage spacing</div><div class="tool-desc">Skid trail grade → structure spacing</div></div>
+        <span class="tool-chevron" id="chev-bmp-drain">›</span>
+      </div>
+      <div class="calc-panel" id="calc-bmp-drain">
+        <div class="field">
+          <label class="field-label">Trail grade (% slope)</label>
+          <div class="seg-control" style="flex-wrap:wrap">
+            <button class="seg-btn" onclick="setBMPGrade(0.01,this)">1%</button>
+            <button class="seg-btn" onclick="setBMPGrade(0.02,this)">2%</button>
+            <button class="seg-btn" onclick="setBMPGrade(0.05,this)">5%</button>
+            <button class="seg-btn active" onclick="setBMPGrade(0.10,this)">10%</button>
+            <button class="seg-btn" onclick="setBMPGrade(0.15,this)">15%</button>
+            <button class="seg-btn" onclick="setBMPGrade(0.20,this)">20%</button>
+            <button class="seg-btn" onclick="setBMPGrade(0.25,this)">25%</button>
+            <button class="seg-btn" onclick="setBMPGrade(0.30,this)">30%</button>
+            <button class="seg-btn" onclick="setBMPGrade(0.40,this)">40%</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-grid" style="margin-top:0;padding-top:0;border-top:none">
+            <div class="result-item"><div class="result-item-label">During logging</div><div class="result-primary" id="bmp-during" style="font-size:28px">—</div><div class="result-unit">feet apart</div></div>
+            <div class="result-item"><div class="result-item-label">After logging</div><div class="result-primary" id="bmp-after" style="font-size:28px">—</div><div class="result-unit">feet apart</div></div>
+          </div>
+          <div class="source-note">Source: Vermont Water Quality Acceptable Management Practices for Logging Professionals</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('temp-culvert')">
+        <div class="tool-info"><div class="tool-name">Culvert sizing — temporary</div><div class="tool-desc">Drainage area → culvert diameter</div></div>
+        <span class="tool-chevron" id="chev-temp-culvert">›</span>
+      </div>
+      <div class="calc-panel" id="calc-temp-culvert">
+        <div class="field">
+          <label class="field-label">Drainage area (acres)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('tc2-acres',-5,4,640)">−</button>
+            <input class="stepper-val" id="tc2-acres" type="number" value="16" min="4" step="4" oninput="calcTempCulvert()">
+            <span class="stepper-unit">acres</span>
+            <button class="stepper-btn" onclick="stepValF('tc2-acres',5,4,640)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="tc2-result">—</div>
+          <div class="result-unit" id="tc2-note">inches — temporary culvert</div>
+          <div class="source-note">Source: Vermont Water Quality Acceptable Management Practices for Logging Professionals</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('perm-culvert')">
+        <div class="tool-info"><div class="tool-name">Culvert sizing — permanent</div><div class="tool-desc">Drainage area → culvert diameter</div></div>
+        <span class="tool-chevron" id="chev-perm-culvert">›</span>
+      </div>
+      <div class="calc-panel" id="calc-perm-culvert">
+        <div class="field">
+          <label class="field-label">Drainage area (acres)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('pc-acres',-5,4,200)">−</button>
+            <input class="stepper-val" id="pc-acres" type="number" value="8" min="4" step="4" oninput="calcPermCulvert()">
+            <span class="stepper-unit">acres</span>
+            <button class="stepper-btn" onclick="stepValF('pc-acres',5,4,200)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="pc-result">—</div>
+          <div class="result-unit" id="pc-note">inches — permanent culvert</div>
+          <div class="source-note">Source: Vermont Water Quality Acceptable Management Practices for Logging Professionals</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('temp-bridge')">
+        <div class="tool-info"><div class="tool-name">Temporary bridge spans</div><div class="tool-desc">Drainage area → minimum span</div></div>
+        <span class="tool-chevron" id="chev-temp-bridge">›</span>
+      </div>
+      <div class="calc-panel" id="calc-temp-bridge">
+        <div class="field">
+          <label class="field-label">Drainage area (acres)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('tb-acres',-50,50,6400)">−</button>
+            <input class="stepper-val" id="tb-acres" type="number" value="320" min="50" step="50" oninput="calcTempBridge()">
+            <span class="stepper-unit">acres</span>
+            <button class="stepper-btn" onclick="stepValF('tb-acres',50,50,6400)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="tb-result">—</div>
+          <div class="result-unit">feet — minimum span between abutments</div>
+          <div class="source-note">Source: Vermont Water Quality Acceptable Management Practices for Logging Professionals</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('culvert-comp')">
+        <div class="tool-info"><div class="tool-name">Culvert equivalents</div><div class="tool-desc">Smaller culverts to equal a larger one</div></div>
+        <span class="tool-chevron" id="chev-culvert-comp">›</span>
+      </div>
+      <div class="calc-panel" id="calc-culvert-comp">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field">
+            <label class="field-label">Larger culvert (inches)</label>
+            <div class="stepper">
+              <button class="stepper-btn" onclick="stepVal('cc-large',-1,6,60)">−</button>
+              <input class="stepper-val" id="cc-large" type="number" value="15" min="6" max="60" oninput="calcCulvertComp()">
+              <button class="stepper-btn" onclick="stepVal('cc-large',1,6,60)">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Smaller culvert (inches)</label>
+            <div class="stepper">
+              <button class="stepper-btn" onclick="stepVal('cc-small',-1,4,48)">−</button>
+              <input class="stepper-val" id="cc-small" type="number" value="12" min="4" max="48" oninput="calcCulvertComp()">
+              <button class="stepper-btn" onclick="stepVal('cc-small',1,4,48)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="cc-result">—</div>
+          <div class="result-unit" id="cc-unit">smaller culverts needed</div>
+          <div class="source-note">Always round up — you cannot round down. Based on cross-sectional area comparison.</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('mulch-seed')">
+        <div class="tool-info"><div class="tool-name">Mulch &amp; seed</div><div class="tool-desc">Bales and seed needed by area</div></div>
+        <span class="tool-chevron" id="chev-mulch-seed">›</span>
+      </div>
+      <div class="calc-panel" id="calc-mulch-seed">
+        <div class="field">
+          <label class="field-label">Seeding option</label>
+          <select class="select-field" id="ms-option" onchange="calcMulchSeed()">
+            <option value="annual">Hay or Straw with Annual Ryegrass</option>
+            <option value="winter" selected>Hay or Straw with Winter Rye</option>
+            <option value="conservation">Hay or Straw with Soil Conservation Mix</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">Land area (square feet)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('ms-sqft',-1000,1000,100000)">−</button>
+            <input class="stepper-val" id="ms-sqft" type="number" value="10000" min="1000" step="1000" oninput="calcMulchSeed()">
+            <span class="stepper-unit">sq ft</span>
+            <button class="stepper-btn" onclick="stepVal('ms-sqft',1000,1000,100000)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-grid" style="margin-top:0;padding-top:0;border-top:none">
+            <div class="result-item"><div class="result-item-label">Bales needed</div><div class="result-primary" id="ms-bales" style="font-size:28px">—</div></div>
+            <div class="result-item"><div class="result-item-label">Seed (lbs)</div><div class="result-primary" id="ms-seed" style="font-size:28px">—</div></div>
+          </div>
+          <div class="source-note">Source: Vermont Water Quality Acceptable Management Practices for Logging Professionals</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('gravel-roads')">
+        <div class="tool-info"><div class="tool-name">Gravel &amp; roads</div><div class="tool-desc">Cubic yards, loads &amp; tons</div></div>
+        <span class="tool-chevron" id="chev-gravel-roads">›</span>
+      </div>
+      <div class="calc-panel" id="calc-gravel-roads">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field">
+            <label class="field-label">Width (feet)</label>
+            <div class="stepper">
+              <button class="stepper-btn" onclick="stepVal('gr-wid',-2,5,100)">−</button>
+              <input class="stepper-val" id="gr-wid" type="number" value="14" min="5" max="100" step="2" oninput="calcGravel()">
+              <button class="stepper-btn" onclick="stepVal('gr-wid',2,5,100)">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Depth (inches)</label>
+            <div class="stepper">
+              <button class="stepper-btn" onclick="stepVal('gr-dep',-2,2,48)">−</button>
+              <input class="stepper-val" id="gr-dep" type="number" value="8" min="2" max="48" step="2" oninput="calcGravel()">
+              <button class="stepper-btn" onclick="stepVal('gr-dep',2,2,48)">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Length (feet)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('gr-len',-100,100,25000)">−</button>
+            <input class="stepper-val" id="gr-len" type="number" value="1000" min="100" step="100" oninput="calcGravel()">
+            <span class="stepper-unit">feet</span>
+            <button class="stepper-btn" onclick="stepVal('gr-len',100,100,25000)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Truck load size (cubic yards)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('gr-load',-1,5,20)">−</button>
+            <input class="stepper-val" id="gr-load" type="number" value="12" min="5" max="20" oninput="calcGravel()">
+            <span class="stepper-unit">cu yd</span>
+            <button class="stepper-btn" onclick="stepVal('gr-load',1,5,20)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Tons per cubic yard</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('gr-tpcuyd',-0.1,1.0,2.5)">−</button>
+            <input class="stepper-val" id="gr-tpcuyd" type="number" value="1.4" min="1.0" max="2.5" step="0.1" oninput="calcGravel()">
+            <span class="stepper-unit">t/cu yd</span>
+            <button class="stepper-btn" onclick="stepValF('gr-tpcuyd',0.1,1.0,2.5)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <table class="result-table">
+            <thead><tr><th>Measure</th><th>Value</th></tr></thead>
+            <tbody id="gr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /page-roads -->
+
+  <!-- ══ FINANCE PAGE ══ -->
+  <div class="page" id="page-finance">
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 0 12px;border-bottom:0.5px solid var(--border);margin-bottom:4px">
+      <button onclick="showPage('page-home')" style="background:none;border:none;color:var(--brass);font-size:22px;cursor:pointer;line-height:1;padding:0">‹</button>
+      <h2 style="font-family:var(--ff-display);font-size:20px;font-weight:600;color:var(--cream)">Finance</h2>
+    </div>
+    <div class="tool-grid">
+
+      <div class="tool-card" onclick="toggleCalc('loans')">
+        <div class="tool-info"><div class="tool-name">Loan comparison</div><div class="tool-desc">Compare two loan options side-by-side</div></div>
+        <span class="tool-chevron" id="chev-loans">›</span>
+      </div>
+      <div class="calc-panel" id="calc-loans">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--brass);margin-bottom:10px">Option 1</p>
+            <div class="field">
+              <label class="field-label">Amount ($)</label>
+              <input type="number" id="ln1-amt" value="100000" min="1000" step="1000" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:15px;padding:8px 12px;width:100%;outline:none" oninput="calcLoans()">
+            </div>
+            <div class="field">
+              <label class="field-label">Rate (%)</label>
+              <input type="number" id="ln1-rate" value="4.5" min="0.5" max="20" step="0.25" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:15px;padding:8px 12px;width:100%;outline:none" oninput="calcLoans()">
+            </div>
+            <div class="field">
+              <label class="field-label">Term (years)</label>
+              <input type="number" id="ln1-term" value="5" min="1" max="30" step="1" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:15px;padding:8px 12px;width:100%;outline:none" oninput="calcLoans()">
+            </div>
+            <div class="field">
+              <label class="field-label">Payments/year</label>
+              <select class="select-field" id="ln1-ppy" onchange="calcLoans()">
+                <option value="12" selected>12 (monthly)</option>
+                <option value="4">4 (quarterly)</option>
+                <option value="2">2 (semi-annual)</option>
+                <option value="1">1 (annual)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <p style="font-size:11px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;color:var(--brass);margin-bottom:10px">Option 2</p>
+            <div class="field">
+              <label class="field-label">Amount ($)</label>
+              <input type="number" id="ln2-amt" value="100000" min="1000" step="1000" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:15px;padding:8px 12px;width:100%;outline:none" oninput="calcLoans()">
+            </div>
+            <div class="field">
+              <label class="field-label">Rate (%)</label>
+              <input type="number" id="ln2-rate" value="5.5" min="0.5" max="20" step="0.25" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--cream);font-family:var(--ff-body);font-size:15px;padding:8px 12px;width:100%;outline:none" oninput="calcLoans()">
+            </div>
+            <div class="field">
+              <label class="field-label">Term (years)</label>
+              <input type="number" id="ln2-term" value="7" min="1" max="30" step="1" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:15px;padding:8px 12px;width:100%;outline:none" oninput="calcLoans()">
+            </div>
+            <div class="field">
+              <label class="field-label">Payments/year</label>
+              <select class="select-field" id="ln2-ppy" onchange="calcLoans()">
+                <option value="12" selected>12 (monthly)</option>
+                <option value="4">4 (quarterly)</option>
+                <option value="2">2 (semi-annual)</option>
+                <option value="1">1 (annual)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="result-block">
+          <table class="result-table">
+            <thead><tr><th></th><th>Option 1</th><th>Option 2</th></tr></thead>
+            <tbody id="ln-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('retirement')">
+        <div class="tool-info"><div class="tool-name">Retirement savings</div><div class="tool-desc">Project your nest egg at retirement</div></div>
+        <span class="tool-chevron" id="chev-retirement">›</span>
+      </div>
+      <div class="calc-panel" id="calc-retirement">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field">
+            <label class="field-label">Current age</label>
+            <input type="number" id="ret-age" value="45" min="18" max="70" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:18px;padding:10px 12px;width:100%;outline:none" oninput="calcRetirement()">
+          </div>
+          <div class="field">
+            <label class="field-label">Retirement age</label>
+            <input type="number" id="ret-retage" value="65" min="50" max="80" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:18px;padding:10px 12px;width:100%;outline:none" oninput="calcRetirement()">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Current savings ($)</label>
+          <input type="number" id="ret-savings" value="200000" min="0" step="5000" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:18px;padding:10px 12px;width:100%;outline:none" oninput="calcRetirement()">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field">
+            <label class="field-label">Annual savings ($)</label>
+            <input type="number" id="ret-annual" value="6500" min="0" step="500" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:18px;padding:10px 12px;width:100%;outline:none" oninput="calcRetirement()">
+          </div>
+          <div class="field">
+            <label class="field-label">Rate of return (%)</label>
+            <input type="number" id="ret-rate" value="7" min="1" max="15" step="0.5" style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius);color:var(--cream);font-family:var(--ff-body);font-size:18px;padding:10px 12px;width:100%;outline:none" oninput="calcRetirement()">
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="ret-result">—</div>
+          <div class="result-unit">projected value at retirement</div>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-item-label">Years to retire</div><div class="result-item-val" id="ret-years">—</div></div>
+            <div class="result-item"><div class="result-item-label">Total contributions</div><div class="result-item-val" id="ret-contrib">—</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /page-finance -->
+
+  <!-- ══ PRODUCTIVITY PAGE ══ -->
+  <div class="page" id="page-productivity">
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 0 12px;border-bottom:0.5px solid var(--border);margin-bottom:4px">
+      <button onclick="showPage('page-home')" style="background:none;border:none;color:var(--brass);font-size:22px;cursor:pointer;line-height:1;padding:0">‹</button>
+      <h2 style="font-family:var(--ff-display);font-size:20px;font-weight:600;color:var(--cream)">Productivity</h2>
+    </div>
+    <div class="tool-grid">
+
+      <div class="tool-card" onclick="toggleCalc('forwarder')">
+        <div class="tool-info"><div class="tool-name">Forwarder productivity</div><div class="tool-desc">Truck loads per machine hour</div></div>
+        <span class="tool-chevron" id="chev-forwarder">›</span>
+      </div>
+      <div class="calc-panel" id="calc-forwarder">
+        <div class="field">
+          <label class="field-label">Truck load size (tons)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('fw-truck',-2,10,40)">−</button>
+            <input class="stepper-val" id="fw-truck" type="number" value="25" min="10" max="40" step="2" oninput="calcForwarder()">
+            <span class="stepper-unit">tons</span>
+            <button class="stepper-btn" onclick="stepVal('fw-truck',2,10,40)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Forwarder load size (tons)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('fw-load',-2,6,25)">−</button>
+            <input class="stepper-val" id="fw-load" type="number" value="20" min="6" max="25" step="2" oninput="calcForwarder()">
+            <span class="stepper-unit">tons</span>
+            <button class="stepper-btn" onclick="stepVal('fw-load',2,6,25)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Cycle time (minutes)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('fw-cycle',-5,15,180)">−</button>
+            <input class="stepper-val" id="fw-cycle" type="number" value="60" min="15" max="180" step="5" oninput="calcForwarder()">
+            <span class="stepper-unit">min</span>
+            <button class="stepper-btn" onclick="stepVal('fw-cycle',5,15,180)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="fw-result">—</div>
+          <div class="result-unit">truck loads per machine hour</div>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-item-label">Machine hrs/truck load</div><div class="result-item-val" id="fw-hrs">—</div></div>
+          </div>
+          <div class="source-note">System productivity is determined by the output of the entire system, not a single machine.</div>
+        </div>
+      </div>
+
+      <div class="tool-card" onclick="toggleCalc('grapple')">
+        <div class="tool-info"><div class="tool-name">Grapple skidder productivity</div><div class="tool-desc">Truck loads per machine hour</div></div>
+        <span class="tool-chevron" id="chev-grapple">›</span>
+      </div>
+      <div class="calc-panel" id="calc-grapple">
+        <div class="field">
+          <label class="field-label">Truck load size (tons)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('gp-truck',-2,10,40)">−</button>
+            <input class="stepper-val" id="gp-truck" type="number" value="25" min="10" max="40" step="2" oninput="calcGrapple()">
+            <span class="stepper-unit">tons</span>
+            <button class="stepper-btn" onclick="stepVal('gp-truck',2,10,40)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Bunch / hitch size (tons)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepValF('gp-bunch',-1,1,15)">−</button>
+            <input class="stepper-val" id="gp-bunch" type="number" value="5" min="1" max="15" step="1" oninput="calcGrapple()">
+            <span class="stepper-unit">tons</span>
+            <button class="stepper-btn" onclick="stepValF('gp-bunch',1,1,15)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Cycle time (minutes)</label>
+          <div class="stepper">
+            <button class="stepper-btn" onclick="stepVal('gp-cycle',-5,15,180)">−</button>
+            <input class="stepper-val" id="gp-cycle" type="number" value="45" min="15" max="180" step="5" oninput="calcGrapple()">
+            <span class="stepper-unit">min</span>
+            <button class="stepper-btn" onclick="stepVal('gp-cycle',5,15,180)">+</button>
+          </div>
+        </div>
+        <div class="result-block">
+          <div class="result-primary" id="gp-result">—</div>
+          <div class="result-unit">truck loads per machine hour</div>
+          <div class="result-grid">
+            <div class="result-item"><div class="result-item-label">Machine hrs/truck load</div><div class="result-item-val" id="gp-hrs">—</div></div>
+          </div>
+          <div class="source-note">System productivity is determined by the output of the entire system, not a single machine.</div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /page-productivity -->
+
+  <!-- ══ INFO PAGE ══ -->
+  <div class="page" id="page-info">
+    <div style="padding:20px 0 8px">
+      <h2 style="font-family:var(--ff-display);font-size:22px;font-weight:700;color:var(--cream)">About</h2>
+    </div>
+
+    <div class="info-card">
+      <h3>About this app</h3>
+      <p>The Northern Logger App is a mobile field tool for logging and forest products professionals, providing calculators and converters for wood measurement, forest assessment, road building, equipment productivity and business finance.</p>
+      <p>The app was designed and compiled by Dr. Steven Bick of Northeast Forests, LLC, with the help and suggestions of many forest industry reviewers. Development was supported in part by the Vermont Department of Forest, Parks and Recreation, a USDA Forest Service Landscape Scale Restoration Grant, a Farm Credit East AgEnhancement Grant, the Northeastern Logger's Association and Northeast Forests, LLC.</p>
+      <p>This app should be used for informational purposes only. No guarantees are made for the accuracy of any calculation, conversion or reference herein.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>Get your own app</h3>
+      <p>Put your organization's name on a mobile field tool like this one. Choose any or all of the calculators — your branding, your colors, your domain.</p>
+      <p><strong style="color:var(--cream)">From $2,500</strong> for a single organization license.</p>
+      <a href="mailto:steve@northeastforests.com?subject=Custom%20Northern%20Logger%20App%20inquiry" class="info-link">Start a conversation ↗</a>
+    </div>
+
+    <!-- NELA PROMINENT SECTION -->
+    <div style="background:var(--bg2);border:0.5px solid var(--border2);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:8px">
+      <!-- Header band -->
+      <div style="background:var(--bg3);border-bottom:0.5px solid var(--border2);padding:18px 18px 14px;position:relative">
+        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:var(--brass)"></div>
+        <p style="font-size:10px;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--brass);margin-bottom:5px">This app is brought to you in partnership with</p>
+        <h3 style="font-family:var(--ff-display);font-size:20px;font-weight:700;color:var(--cream);line-height:1.2;margin-bottom:4px">Northeastern Loggers'<br>Association</h3>
+        <p style="font-size:12px;color:var(--muted);letter-spacing:0.05em">NELA · Old Forge, NY · Founded 1952</p>
+      </div>
+      <!-- Mission -->
+      <div style="padding:16px 18px 14px;border-bottom:0.5px solid var(--border)">
+        <p style="font-size:13px;color:var(--cream2);line-height:1.65">NELA is a regional trade group representing nearly 2,000 members of the Northeast and Lake States' logging, sawmilling, and forest products community. NELA advocates wise stewardship of forest resources and develops programs — including safety training, logger certification, and policy advocacy — that strengthen the industry as a whole.</p>
+      </div>
+      <!-- Magazine blurb -->
+      <div style="padding:14px 18px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:14px">
+        <div style="width:40px;height:40px;background:var(--bg3);border:0.5px solid var(--border2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px">📰</div>
+        <div>
+          <p style="font-size:14px;font-weight:500;color:var(--cream);margin-bottom:2px">The Northern Logger &amp; Timber Processor</p>
+          <p style="font-size:12px;color:var(--muted);line-height:1.5">NELA's monthly magazine — covering the Northeast and Lake States forest products industry for over 60 years.</p>
+        </div>
+      </div>
+      <!-- Action links -->
+      <div style="padding:10px 12px">
+        <a href="https://northernlogger.com" class="nela-btn">
+          <div><div class="nela-btn-label">Visit northernlogger.com</div><div class="nela-btn-sub">News, articles &amp; resources</div></div>
+          <span class="nela-arrow">↗</span>
+        </a>
+        <a href="https://www.northernlogger.com/join/" class="nela-btn">
+          <div><div class="nela-btn-label">Join NELA</div><div class="nela-btn-sub">Membership information</div></div>
+          <span class="nela-arrow">↗</span>
+        </a>
+        <a href="https://www.northernlogger.com/store/" class="nela-btn">
+          <div><div class="nela-btn-label">NELA store</div><div class="nela-btn-sub">Books, publications &amp; gear</div></div>
+          <span class="nela-arrow">↗</span>
+        </a>
+      </div>
+      <!-- Contact footer -->
+      <div style="background:var(--bg3);border-top:0.5px solid var(--border2);padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <div>
+          <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--brass);margin-bottom:3px">Executive Director</p>
+          <p style="font-size:14px;font-weight:500;color:var(--cream);margin-bottom:1px">Kristin Armendola</p>
+          <a href="mailto:kristin@northernlogger.com" style="font-size:13px;color:var(--brass);text-decoration:none">kristin@northernlogger.com ↗</a>
+        </div>
+        <div style="text-align:right">
+          <a href="tel:3153693078" style="font-size:13px;color:var(--muted);text-decoration:none;display:block">(315) 369-3078</a>
+          <p style="font-size:12px;color:var(--muted);margin-top:2px">PO Box 69, Old Forge, NY</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>More resources</h3>
+      <p>For more useful programs and calculators, visit <a href="https://www.loggingchance.com" class="info-link">loggingchance.com ↗</a></p>
+      <p>For forest business tools and programs, visit <a href="https://www.forestenterprise.org" class="info-link">forestenterprise.org ↗</a> and <a href="https://www.lumbermen.org" class="info-link">lumbermen.org ↗</a></p>
+    </div>
+
+    <div style="background:var(--bg2);border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:8px">
+      <p style="font-family:'Times New Roman',Times,serif;font-size:13px;font-weight:700;font-style:italic;color:var(--cream2);line-height:1.7;margin-bottom:0">In accordance with Federal law and U.S. Department of Agriculture policy, this institution is prohibited from discriminating on the basis of race, color, national origin, sex, age, or disability. &nbsp;(Not all prohibited bases apply to all programs.)<br>To file a complaint of discrimination, write USDA, Director, Office of Civil Rights, Room 326-W, Whitten Building, 1400 Independence Avenue, SW, Washington, DC &nbsp;20250-9410 or call (202) 720-5964 (voice and TDD). &nbsp;USDA is an equal opportunity provider and employer.</p>
+    </div>
+
+    <div style="text-align:center;padding:20px 0 10px">
+      <p style="font-size:12px;color:var(--muted)">Northeast Forests, LLC · Moretown, VT</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px"><a href="mailto:steve@northeastforests.com" style="color:var(--brass);text-decoration:none">steve@northeastforests.com</a></p>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-tab active" onclick="showPage('page-home',this)">
+    <span class="nav-icon">🪵</span>
+    <span class="nav-label">Tools</span>
+  </button>
+  <button class="nav-tab" onclick="showPage('page-forests',this)">
+    <span class="nav-icon">🌲</span>
+    <span class="nav-label">Forests</span>
+  </button>
+  <button class="nav-tab" onclick="showPage('page-roads',this)">
+    <span class="nav-icon">🛣️</span>
+    <span class="nav-label">Roads</span>
+  </button>
+  <button class="nav-tab" onclick="showPage('page-finance',this)">
+    <span class="nav-icon">💰</span>
+    <span class="nav-label">Finance</span>
+  </button>
+  <button class="nav-tab" onclick="showPage('page-info',this)">
+    <span class="nav-icon">ℹ️</span>
+    <span class="nav-label">About</span>
+  </button>
+</nav>
+
+<script>
+// ── NAVIGATION ──
+function showPage(id, navBtn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+  if (navBtn) {
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+    navBtn.classList.add('active');
+  }
+}
+
+// ── STEPPER HELPERS ──
+function stepVal(id, delta, min, max) {
+  const el = document.getElementById(id);
+  let v = parseInt(el.value) + delta;
+  v = Math.max(min, Math.min(max, v));
+  el.value = v;
+  el.dispatchEvent(new Event('input'));
+}
+function stepValF(id, delta, min, max) {
+  const el = document.getElementById(id);
+  let v = parseFloat(el.value) + delta;
+  v = Math.max(min, Math.min(max, Math.round(v * 100) / 100));
+  el.value = v;
+  el.dispatchEvent(new Event('input'));
+}
+function setSegActive(btn) {
+  const parent = btn.closest('.seg-control');
+  parent.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── TOGGLE CALC PANEL ──
+function toggleCalc(id) {
+  const panel = document.getElementById('calc-' + id);
+  const chev  = document.getElementById('chev-' + id);
+  const card  = panel.previousElementSibling;
+  const isOpen = panel.classList.contains('open');
+  if (isOpen) {
+    panel.classList.remove('open');
+    card.classList.remove('active');
+    if (chev) chev.textContent = '›';
+  } else {
+    panel.classList.add('open');
+    card.classList.add('active');
+    if (chev) chev.textContent = '∨';
+    // trigger initial calc
+    const calcMap = {
+      'log-volumes':'calcLogVol','log-prices':'calcLogPrices','cord-weight':'calcCordWeight',
+      'lumber-tally':'initTally','thrown-cords':'calcThrownCords','cubic-volumes':'calcCubicVol',
+      'log-rule-conv':'calcLogRuleConv','timber-vol':'calcTimberVol','tons-acre':'calcTonsAcre',
+      'tree-growth':'calcTreeGrowth','ba-stems':'calcBAStems','plantation':'calcPlantation',
+      'seedling':'calcSeedling','bmp-drain':'calcBMPDrain','temp-culvert':'calcTempCulvert',
+      'perm-culvert':'calcPermCulvert','temp-bridge':'calcTempBridge','culvert-comp':'calcCulvertComp',
+      'mulch-seed':'calcMulchSeed','gravel-roads':'calcGravel','loans':'calcLoans',
+      'retirement':'calcRetirement','forwarder':'calcForwarder','grapple':'calcGrapple'
+    };
+    if (calcMap[id]) window[calcMap[id]] && window[calcMap[id]]();
+  }
+}
+
+// ─────────────────────────────
+// LOG VOLUMES
+// ─────────────────────────────
+let lvRule = 'Doyle';
+function setRule(r, btn) { lvRule = r; setSegActive(btn); calcLogVol(); }
+
+function logBF(rule, d, L) {
+  d = parseFloat(d); L = parseFloat(L);
+  if (isNaN(d) || isNaN(L) || d <= 0 || L <= 0) return 0;
+  if (rule === 'Doyle')    return Math.max(0, Math.pow(d - 4, 2) * L / 16);
+  if (rule === 'Scribner') return scribnerBF(d, L);
+  if (rule === 'Intl')     return intlBF(d, L);
+  if (rule === 'Vermont')  return vermontBF(d, L);
+  return 0;
+}
+
+// Scribner Decimal C (approximate formula)
+function scribnerBF(d, L) {
+  return Math.max(0, (0.79 * d * d - 2 * d - 4) * L / 16);
+}
+// International 1/4" (standard formula)
+function intlBF(d, L) {
+  const logs = L / 16;
+  let v = 0;
+  for (let i = 0; i < logs; i++) {
+    const dAdj = d - 0.5 * i;
+    v += 0.22 * dAdj * dAdj - 0.71 * dAdj;
+  }
+  return Math.max(0, v * (16 / L) * L / 16 * L);
+}
+// Vermont rule
+function vermontBF(d, L) {
+  return Math.max(0, (d * d * L) / 18);
+}
+
+function calcLogVol() {
+  const d = parseFloat(document.getElementById('lv-dia').value);
+  const L = parseFloat(document.getElementById('lv-len').value);
+  const bf = logBF(lvRule, d, L);
+  document.getElementById('lv-result').textContent = Math.round(bf).toLocaleString();
+  document.getElementById('lv-mbf').textContent    = (bf / 1000).toFixed(3);
+  document.getElementById('lv-rule-disp').textContent = lvRule === 'Intl' ? 'Intl ¼"' : lvRule;
+}
+
+// ─────────────────────────────
+// LOG RULE PRICES
+// ─────────────────────────────
+function calcLogPrices() {
+  const d  = parseFloat(document.getElementById('lp-dia').value);
+  const L  = parseFloat(document.getElementById('lp-len').value);
+  const r1 = document.getElementById('lp-rule1').value;
+  const r2 = document.getElementById('lp-rule2').value;
+  const p1 = parseFloat(document.getElementById('lp-price1').value) || 0;
+  const p2 = parseFloat(document.getElementById('lp-price2').value) || 0;
+  const bf1 = logBF(r1, d, L);
+  const bf2 = logBF(r2, d, L);
+  const val1 = bf1 / 1000 * p1;
+  const val2 = bf2 / 1000 * p2;
+  const rName = r => r === 'Intl' ? 'Intl ¼"' : r;
+  document.getElementById('lp-tbody').innerHTML = `
+    <tr class="highlight"><td>${rName(r1)}</td><td>${Math.round(bf1).toLocaleString()}</td><td>${(bf1/1000).toFixed(3)}</td><td>$${val1.toFixed(2)}</td></tr>
+    <tr class="highlight"><td>${rName(r2)}</td><td>${Math.round(bf2).toLocaleString()}</td><td>${(bf2/1000).toFixed(3)}</td><td>$${val2.toFixed(2)}</td></tr>
+  `;
+}
+
+// ─────────────────────────────
+// LOG RULE CONVERSIONS
+// ─────────────────────────────
+const lrcFactors = {
+  'Intl': {
+    'Scribner': {'8-10':0.88,'8-13':0.87,'10-13':0.87,'14-16':0.90,'14-20':0.93,'14-24':0.95,'20-30':0.99,'30-40':0.98},
+    'Doyle':    {'8-10':0.53,'8-13':0.61,'10-13':0.66,'14-16':0.79,'14-20':0.84,'14-24':0.88,'20-30':0.96,'30-40':1.05}
+  },
+  'Scribner': {
+    'Intl':  {'8-10':1.16,'8-13':1.16,'10-13':1.16,'14-16':1.11,'14-20':1.08,'14-24':1.06,'20-30':1.01,'30-40':0.95},
+    'Doyle': {'8-10':0.61,'8-13':0.71,'10-13':0.77,'14-16':0.87,'14-20':0.90,'14-24':0.92,'20-30':0.97,'30-40':1.08}
+  },
+  'Doyle': {
+    'Intl':     {'8-10':1.93,'8-13':1.69,'10-13':1.52,'14-16':1.27,'14-20':1.20,'14-24':1.15,'20-30':1.04,'30-40':0.95},
+    'Scribner': {'8-10':1.68,'8-13':1.46,'10-13':1.31,'14-16':1.15,'14-20':1.11,'14-24':1.08,'20-30':1.03,'30-40':0.93}
+  }
+};
+function calcLogRuleConv() {
+  const from = document.getElementById('lrc-from').value;
+  const to   = document.getElementById('lrc-to').value;
+  const dia  = document.getElementById('lrc-dia').value;
+  const vol  = parseFloat(document.getElementById('lrc-vol').value) || 0;
+  if (from === to) {
+    document.getElementById('lrc-result').textContent = vol.toFixed(3);
+    document.getElementById('lrc-unit').textContent = 'MBF (same rule)';
+    return;
+  }
+  const factor = lrcFactors[from] && lrcFactors[from][to] && lrcFactors[from][to][dia];
+  if (!factor) { document.getElementById('lrc-result').textContent = '—'; return; }
+  const converted = vol * factor;
+  document.getElementById('lrc-result').textContent = converted.toFixed(3);
+  document.getElementById('lrc-unit').textContent = `MBF (${to === 'Intl' ? 'Intl ¼"' : to})`;
+}
+
+// ─────────────────────────────
+// CORD WEIGHT
+// ─────────────────────────────
+function calcCordWeight() {
+  const lbsCord = parseInt(document.getElementById('cw-species').value);
+  const cords   = parseFloat(document.getElementById('cw-cords').value) || 0;
+  const tonsCord = lbsCord / 2000;
+  const totalTons = cords * tonsCord;
+  document.getElementById('cw-tons').textContent    = totalTons.toFixed(2);
+  document.getElementById('cw-tonscord').textContent = tonsCord.toFixed(2);
+  document.getElementById('cw-lbscord').textContent  = lbsCord.toLocaleString();
+}
+
+// ─────────────────────────────
+// LUMBER TALLY
+// ─────────────────────────────
+let ltThick = 1.0;
+const ltLengths = [6, 8, 10, 12, 14, 16];
+const ltWidths  = [2, 4, 6, 8, 10, 12];
+let ltCounts = {};
+
+function setThick(t, btn) { ltThick = t; setSegActive(btn); calcLumberTally(); }
+
+function initTally() {
+  const tbody = document.getElementById('tally-tbody');
+  if (tbody.children.length > 0) { calcLumberTally(); return; }
+  ltLengths.forEach(len => {
+    const tr = document.createElement('tr');
+    let html = `<td style="color:var(--muted);font-size:13px;padding:5px 6px;border-bottom:0.5px solid var(--border)">${len}'</td>`;
+    ltWidths.forEach(w => {
+      const key = `${len}-${w}`;
+      ltCounts[key] = ltCounts[key] || 0;
+      html += `<td style="padding:3px 4px;border-bottom:0.5px solid var(--border)"><input type="number" value="0" min="0" step="1" data-key="${key}"
+        style="background:var(--bg2);border:0.5px solid var(--border);border-radius:6px;color:var(--cream);font-family:var(--ff-body);font-size:13px;padding:4px 0;width:42px;text-align:center;outline:none"
+        oninput="ltCounts[this.dataset.key]=parseInt(this.value)||0;calcLumberTally()"></td>`;
+    });
+    tr.innerHTML = html;
+    tbody.appendChild(tr);
+  });
+  calcLumberTally();
+}
+
+function calcLumberTally() {
+  let total = 0;
+  ltLengths.forEach(len => {
+    ltWidths.forEach(w => {
+      const key = `${len}-${w}`;
+      const count = ltCounts[key] || 0;
+      total += count * (ltThick * w * len / 12);
+    });
+  });
+  document.getElementById('lt-total').textContent = Math.round(total).toLocaleString();
+}
+
+function clearTally() {
+  ltCounts = {};
+  document.querySelectorAll('#tally-tbody input').forEach(i => { i.value = 0; });
+  calcLumberTally();
+}
+
+// ─────────────────────────────
+// THROWN CORDS
+// ─────────────────────────────
+let tcWoodLen = 16;
+const tcPacking = {12: 2.553191, 16: 2.663411, 24: 2.487047};
+function setWoodLen(l, btn) { tcWoodLen = l; setSegActive(btn); calcThrownCords(); }
+function calcThrownCords() {
+  const L = parseFloat(document.getElementById('tc-len').value) || 0;
+  const W = parseFloat(document.getElementById('tc-wid').value) || 0;
+  const H = parseFloat(document.getElementById('tc-hgt').value) || 0;
+  const boxCuFt = L * W * H;
+  const packing = tcPacking[tcWoodLen] || 2.663411;
+  const cords = boxCuFt / (128 / (tcWoodLen / 12) * packing / packing);
+  // Simplified: cords = (L*W*H * woodLen/12) / (128 * packingFactor / 100)
+  const cordsCalc = (boxCuFt * (tcWoodLen / 16)) / (128 * 0.6);
+  document.getElementById('tc-result').textContent = cordsCalc.toFixed(3);
+}
+
+// ─────────────────────────────
+// CUBIC VOLUMES
+// ─────────────────────────────
+let cvUnit = 'cuft';
+function setCubicUnit(u, btn) { cvUnit = u; setSegActive(btn); calcCubicVol(); }
+function calcCubicVol() {
+  const amt = parseFloat(document.getElementById('cv-amount').value) || 0;
+  // conversion: 1 rough cord = 90 cuft, 1 peeled cord = 79 cuft, 1 cunit = 100 cuft
+  let cuft;
+  if (cvUnit === 'cuft')   cuft = amt;
+  if (cvUnit === 'rough')  cuft = amt * 90;
+  if (cvUnit === 'peeled') cuft = amt * 79;
+  if (cvUnit === 'cunits') cuft = amt * 100;
+  const rough  = cuft / 90;
+  const peeled = cuft / 79;
+  const cunits = cuft / 100;
+  document.getElementById('cv-tbody').innerHTML = `
+    <tr ${cvUnit==='cuft'?'class="highlight"':''}><td>Cubic feet</td><td style="text-align:right">${cuft.toFixed(2)}</td></tr>
+    <tr ${cvUnit==='rough'?'class="highlight"':''}><td>Rough cords</td><td style="text-align:right">${rough.toFixed(3)}</td></tr>
+    <tr ${cvUnit==='peeled'?'class="highlight"':''}><td>Peeled cords</td><td style="text-align:right">${peeled.toFixed(3)}</td></tr>
+    <tr ${cvUnit==='cunits'?'class="highlight"':''}><td>Cunits</td><td style="text-align:right">${cunits.toFixed(3)}</td></tr>
+  `;
+}
+
+// ─────────────────────────────
+// TIMBER VOLUMES
+// ─────────────────────────────
+let tvRule = 'Doyle', tvClass = 'light', tvHt = 2;
+function setTimberRule(r, btn) { tvRule = r; setSegActive(btn); calcTimberVol(); }
+function setTimberClass(c, btn) { tvClass = c; setSegActive(btn); calcTimberVol(); }
+function setTimberHt(h, btn) { tvHt = h; setSegActive(btn); calcTimberVol(); }
+
+// MBF/Acre lookup tables (BA/acre → heights 1,1.5,2,2.5,3,3.5,4 × 16ft logs)
+const tvTables = {
+  Doyle: {
+    light:  {5:[.225,.29,.35,.395,.435,.46,.480],10:[.45,.58,.70,.790,.870,.92,.960],15:[.675,.87,1.05,1.185,1.305,1.38,1.440],20:[.9,1.16,1.40,1.580,1.740,1.84,1.920],25:[1.125,1.45,1.75,1.975,2.175,2.30,2.400],30:[1.35,1.74,2.10,2.370,2.610,2.76,2.880],35:[1.575,2.03,2.45,2.765,3.045,3.22,3.360],40:[1.8,2.32,2.80,3.160,3.480,3.68,3.840],45:[2.025,2.61,3.15,3.555,3.915,4.14,4.320],50:[2.25,2.9,3.50,3.950,4.350,4.60,4.800],55:[2.475,3.19,3.85,4.345,4.785,5.06,5.280],60:[2.7,3.48,4.20,4.740,5.220,5.52,5.760],65:[2.925,3.77,4.55,5.135,5.655,5.98,6.240],70:[3.15,4.06,4.90,5.530,6.090,6.44,6.720],75:[3.375,4.35,5.25,5.925,6.525,6.90,7.200],80:[3.6,4.64,5.60,6.320,6.960,7.36,7.680],85:[3.825,4.93,5.95,6.715,7.395,7.82,8.160],90:[4.05,5.22,6.30,7.110,7.830,8.28,8.640],95:[4.275,5.51,6.65,7.505,8.265,8.74,9.120],100:[4.5,5.8,7.00,7.900,8.700,9.20,9.600]},
+    medium: {5:[0,0,0,0,0,0,0],10:[0,0,0,0,0,0,0],15:[0,0,0,0,0,0,0],20:[0,0,0,0,0,0,0],25:[0,0,0,0,0,0,0],30:[0,0,0,0,0,0,0],35:[0,0,0,0,0,0,0],40:[0,0,0,0,0,0,0],45:[0,0,0,0,0,0,0],50:[2.7,3.6,4.5,5.2,5.9,6.5,7.2],55:[3.0,3.9,4.9,5.6,6.4,7.0,7.7],60:[3.2,4.3,5.4,6.2,7.1,7.8,8.6],65:[3.5,4.6,5.8,6.7,7.7,8.4,9.3],70:[3.7,5.0,6.2,7.2,8.2,9.0,10.0],75:[4.0,5.3,6.6,7.7,8.8,9.6,10.7],80:[4.2,5.6,7.0,8.2,9.4,10.3,11.4],85:[4.5,6.0,7.5,8.7,9.9,10.9,12.1],90:[4.7,6.3,7.9,9.2,10.5,11.5,12.8],95:[5.0,6.6,8.3,9.7,11.1,12.2,13.5],100:[5.2,7.0,8.8,10.2,11.7,12.8,14.2]},
+    heavy:  {5:[0,0,0,0,0,0,0],10:[0,0,0,0,0,0,0],15:[0,0,0,0,0,0,0],20:[0,0,0,0,0,0,0],25:[0,0,0,0,0,0,0],30:[0,0,0,0,0,0,0],35:[0,0,0,0,0,0,0],40:[0,0,0,0,0,0,0],45:[0,0,0,0,0,0,0],50:[5.6,7.5,9.4,11.0,12.6,13.8,15.3],55:[6.2,8.2,10.3,12.0,13.7,15.0,16.7],60:[6.6,8.8,11.2,13.0,14.9,16.4,18.2],65:[7.0,9.5,12.0,14.0,16.0,17.6,19.5],70:[7.5,10.1,12.8,14.9,17.1,18.8,20.9],75:[7.9,10.7,13.6,15.8,18.1,19.9,22.2],80:[8.5,11.4,14.4,16.8,19.3,21.2,23.6],85:[9.0,12.1,15.3,17.8,20.4,22.4,24.9],90:[9.5,12.8,16.2,18.9,21.6,23.7,26.4],95:[10.0,13.4,17.0,19.8,22.7,24.9,27.7],100:[10.5,14.0,17.8,20.7,23.7,26.0,29.0]}
+  },
+  Scribner: {
+    light:  {5:[.325,.43,.535,.610,.685,.730,.775],10:[.65,.86,1.070,1.220,1.370,1.460,1.550],20:[1.3,1.72,2.140,2.440,2.740,2.920,3.100],30:[1.95,2.58,3.210,3.660,4.110,4.380,4.650],40:[2.6,3.44,4.280,4.880,5.480,5.840,6.200],50:[3.25,4.3,5.350,6.100,6.850,7.300,7.750],60:[3.9,5.16,6.420,7.320,8.220,8.760,9.300],70:[4.55,6.02,7.490,8.540,9.590,10.220,10.850],80:[5.2,6.88,8.560,9.760,10.960,11.680,12.400],90:[5.85,7.74,9.630,10.980,12.330,13.140,13.950],100:[6.5,8.6,10.700,12.200,13.700,14.600,15.500]},
+    medium: {50:[3.3,4.4,5.5,6.3,7.2,7.9,8.8],60:[3.9,5.2,6.5,7.5,8.6,9.4,10.5],70:[4.6,6.1,7.6,8.8,10.1,11.1,12.4],80:[5.2,7.0,8.7,10.1,11.6,12.7,14.2],90:[5.9,7.9,9.8,11.4,13.1,14.3,16.0],100:[6.5,8.7,10.9,12.7,14.6,16.0,17.9]},
+    heavy:  {50:[6.4,8.6,10.7,12.5,14.3,15.7,17.5],60:[7.7,10.3,12.8,14.9,17.1,18.8,20.9],70:[8.9,12.0,14.9,17.4,19.9,21.9,24.4],80:[10.2,13.7,17.1,19.9,22.8,25.0,27.8],90:[11.5,15.4,19.2,22.4,25.7,28.2,31.4],100:[12.8,17.1,21.3,24.8,28.5,31.3,34.8]}
+  },
+  Intl: {
+    light:  {5:[.365,.49,.62,.715,.815,.875,.935],10:[.73,.98,1.24,1.430,1.630,1.750,1.870],20:[1.46,1.96,2.48,2.860,3.260,3.500,3.740],30:[2.19,2.94,3.72,4.290,4.890,5.250,5.610],40:[2.92,3.92,4.96,5.720,6.520,7.000,7.480],50:[3.65,4.9,6.20,7.150,8.150,8.750,9.350],60:[4.38,5.88,7.44,8.580,9.780,10.500,11.220],70:[5.11,6.86,8.68,10.010,11.410,12.250,13.090],80:[5.84,7.84,9.92,11.440,13.040,14.000,14.960],90:[6.57,8.82,11.16,12.870,14.670,15.750,16.830],100:[7.3,9.8,12.40,14.300,16.300,17.500,18.700]},
+    medium: {50:[3.7,4.9,6.2,7.2,8.2,9.0,10.0],60:[4.4,5.9,7.4,8.6,9.8,10.8,12.0],70:[5.1,6.8,8.6,10.0,11.5,12.6,14.0],80:[5.8,7.8,9.8,11.5,13.1,14.4,16.0],90:[6.5,8.8,11.0,12.9,14.8,16.2,18.0],100:[7.3,9.8,12.3,14.4,16.5,18.1,20.1]},
+    heavy:  {50:[7.0,9.4,11.8,13.8,15.8,17.4,19.3],60:[8.4,11.3,14.1,16.5,18.9,20.8,23.2],70:[9.8,13.1,16.4,19.2,22.0,24.2,26.9],80:[11.2,15.0,18.8,21.9,25.1,27.7,30.8],90:[12.6,16.9,21.2,24.7,28.3,31.1,34.6],100:[14.0,18.8,23.5,27.4,31.5,34.6,38.5]}
+  }
+};
+const tvHtIdx = {1:0,1.5:1,2:2,2.5:3,3:4,3.5:5,4:6};
+const tvBAs   = [5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100];
+
+function calcTimberVol() {
+  const ba  = parseInt(document.getElementById('tv-ba').value);
+  const tbl = tvTables[tvRule] && tvTables[tvRule][tvClass];
+  if (!tbl) { document.getElementById('tv-result').textContent = '—'; return; }
+  const hIdx = tvHtIdx[tvHt];
+  const row = tbl[ba];
+  if (!row || row[hIdx] === undefined) { document.getElementById('tv-result').textContent = '—'; return; }
+  document.getElementById('tv-result').textContent = row[hIdx].toFixed(3);
+}
+
+// ─────────────────────────────
+// TONS PER ACRE
+// ─────────────────────────────
+let tonsSpecies = 'hardwood', tonsHt = 50;
+function setTonsSpecies(s, btn) { tonsSpecies = s; setSegActive(btn); calcTonsAcre(); }
+function setTonsHt(h, btn) { tonsHt = h; setSegActive(btn); calcTonsAcre(); }
+
+// Tons/acre = BA * factor; factor from Montieth tables (hardwood)
+const tonsHardFactor = {30:0.5514,50:0.8826,65:1.1319,80:1.3838};
+const tonsHardBase   = {30:16.541,50:26.477,65:33.936,80:41.394}; // @BA=30
+const tonsSoftFactor = {30:0.5624,50:0.8998,65:1.1539,80:1.4080};
+
+function calcTonsAcre() {
+  const ba   = parseInt(document.getElementById('ta-ba').value);
+  const load = parseInt(document.getElementById('ta-load').value);
+  let tons;
+  const htKey = tonsHt;
+  if (tonsSpecies === 'hardwood') {
+    const perBA = {30:0.5514,50:0.8826,65:1.1319,80:1.3838};
+    tons = ba * (perBA[htKey] || 0.8826);
+  } else {
+    const perBA = {30:0.5624,50:0.8998,65:1.1539,80:1.4080};
+    tons = ba * (perBA[htKey] || 0.8998);
+  }
+  const loads = tons / load;
+  document.getElementById('ta-result').textContent = tons.toFixed(2);
+  document.getElementById('ta-loads').textContent  = loads.toFixed(2);
+}
+
+// ─────────────────────────────
+// TREE GROWTH RATES
+// ─────────────────────────────
+function calcTreeGrowth() {
+  const dbh   = parseFloat(document.getElementById('tg-dbh').value) || 0;
+  const rings = parseFloat(document.getElementById('tg-rings').value) || 1;
+  const rate  = 1 / rings;
+  const years = dbh / rate;
+  document.getElementById('tg-result').textContent = rate.toFixed(3);
+  document.getElementById('tg-years').textContent  = Math.round(years);
+  document.getElementById('tg-10yr').textContent   = (rate * 10).toFixed(2) + '"';
+}
+
+// ─────────────────────────────
+// BA / STEMS PER ACRE
+// ─────────────────────────────
+// stems = BA / (0.005454 * DBH²)  then × 43560 / plotSF ... simplified:
+// stems/acre = BA_acre / (0.005454 * dbh²)
+function calcBAStems() {
+  const ba  = parseFloat(document.getElementById('bs-ba').value) || 0;
+  const dbh = parseFloat(document.getElementById('bs-dbh').value) || 1;
+  const baPerTree = 0.005454 * dbh * dbh;
+  const stems = ba / baPerTree;
+  document.getElementById('bs-result').textContent = Math.round(stems).toLocaleString();
+}
+
+// ─────────────────────────────
+// PLANTATION TREES
+// ─────────────────────────────
+function calcPlantation() {
+  const acres = parseFloat(document.getElementById('pl-acres').value) || 0;
+  const row   = parseFloat(document.getElementById('pl-row').value)   || 1;
+  const tree  = parseFloat(document.getElementById('pl-tree').value)  || 1;
+  const sqftPerAcre = 43560;
+  const treesPerAcre = sqftPerAcre / (row * tree);
+  const total = Math.ceil(acres * treesPerAcre);
+  document.getElementById('pl-result').textContent   = total.toLocaleString();
+  document.getElementById('pl-peracre').textContent  = Math.round(treesPerAcre).toLocaleString();
+  document.getElementById('pl-spacing-disp').textContent = `${row}' × ${tree}'`;
+}
+
+// ─────────────────────────────
+// SEEDLING SPACING
+// ─────────────────────────────
+function calcSeedling() {
+  const acres = parseFloat(document.getElementById('sd-acres').value) || 0;
+  const trees = parseFloat(document.getElementById('sd-trees').value) || 1;
+  const sqftPerAcre = 43560;
+  const totalSqft = acres * sqftPerAcre;
+  const sqftPerTree = totalSqft / trees;
+  const spacing = Math.sqrt(sqftPerTree);
+  const perAcre = trees / acres;
+  document.getElementById('sd-result').textContent  = spacing.toFixed(1);
+  document.getElementById('sd-peracre').textContent = Math.round(perAcre).toLocaleString();
+}
+
+// ─────────────────────────────
+// BMP DRAINAGE SPACING
+// ─────────────────────────────
+let bmpGrade = 0.10;
+function setBMPGrade(g, btn) { bmpGrade = g; setSegActive(btn); calcBMPDrain(); }
+const bmpTable = {0.01:[500,400],0.02:[300,250],0.05:[200,135],0.10:[140,80],0.15:[130,60],0.20:[120,45],0.25:[110,40],0.30:[100,35],0.40:[90,30]};
+function calcBMPDrain() {
+  const vals = bmpTable[bmpGrade];
+  if (!vals) return;
+  document.getElementById('bmp-during').textContent = vals[0];
+  document.getElementById('bmp-after').textContent  = vals[1];
+}
+
+// ─────────────────────────────
+// TEMP CULVERT
+// ─────────────────────────────
+const tempCulTable = [[4,12],[8,15],[16,18],[20,18],[40,24],[50,30],[80,36],[120,36],[160,42],[200,48],[320,54],[350,60],[450,66],[640,72]];
+function calcTempCulvert() {
+  const acres = parseFloat(document.getElementById('tc2-acres').value) || 0;
+  let size = 12, note = 'inches — temporary culvert';
+  for (const [maxA, s] of tempCulTable) {
+    if (acres <= maxA) { size = s; break; }
+    size = s;
+    if (acres > 200) { note = 'Likely perennial — adhere to further technical guidance'; }
+  }
+  document.getElementById('tc2-result').textContent = size;
+  document.getElementById('tc2-note').textContent   = note;
+}
+
+// ─────────────────────────────
+// PERM CULVERT
+// ─────────────────────────────
+const permCulTable = [[4,15],[8,18],[16,24],[20,30],[40,36],[50,42],[80,48],[120,60],[160,66]];
+function calcPermCulvert() {
+  const acres = parseFloat(document.getElementById('pc-acres').value) || 0;
+  let size = 18, note = 'inches — permanent culvert';
+  for (const [maxA, s] of permCulTable) {
+    if (acres <= maxA) { size = s; break; }
+    size = s;
+  }
+  if (acres >= 200) note = 'Likely perennial — adhere to further technical guidance';
+  document.getElementById('pc-result').textContent = size;
+  document.getElementById('pc-note').textContent   = note;
+}
+
+// ─────────────────────────────
+// TEMP BRIDGE
+// ─────────────────────────────
+const bridgeTable = [[100,6],[160,7],[200,8],[320,10],[640,13],[960,16],[1280,18],[1920,21],[2560,24],[3200,27],[3840,29],[4480,31],[5120,33],[5760,34],[6400,36]];
+function calcTempBridge() {
+  const acres = parseFloat(document.getElementById('tb-acres').value) || 0;
+  let span = 10;
+  for (const [maxA, s] of bridgeTable) {
+    if (acres <= maxA) { span = s; break; }
+    span = s;
+  }
+  document.getElementById('tb-result').textContent = span;
+}
+
+// ─────────────────────────────
+// CULVERT EQUIVALENTS
+// ─────────────────────────────
+function calcCulvertComp() {
+  const large = parseFloat(document.getElementById('cc-large').value) || 1;
+  const small = parseFloat(document.getElementById('cc-small').value) || 1;
+  if (small >= large) {
+    document.getElementById('cc-result').textContent = '1';
+    document.getElementById('cc-unit').textContent = `${small}" culvert covers this`;
+    return;
+  }
+  const ratio = (large * large) / (small * small);
+  const needed = Math.ceil(ratio);
+  document.getElementById('cc-result').textContent = needed;
+  document.getElementById('cc-unit').textContent   = `${small}" culverts to equal one ${large}"`;
+}
+
+// ─────────────────────────────
+// MULCH & SEED
+// ─────────────────────────────
+// bales per 1000 sqft varies: annual rye = 1.0, winter rye = 1.25, soil conservation = 1.5
+// seed lbs per 1000 sqft: annual rye = 1, winter rye = 2.5, soil conservation = 3
+const msOptions = {annual:{bales:1.0,seed:1.0},winter:{bales:1.25,seed:2.5},conservation:{bales:1.5,seed:3.0}};
+function calcMulchSeed() {
+  const opt   = document.getElementById('ms-option').value;
+  const sqft  = parseFloat(document.getElementById('ms-sqft').value) || 0;
+  const rates = msOptions[opt];
+  const bales = (sqft / 1000) * rates.bales;
+  const seed  = (sqft / 1000) * rates.seed;
+  document.getElementById('ms-bales').textContent = bales.toFixed(1);
+  document.getElementById('ms-seed').textContent  = seed.toFixed(1);
+}
+
+// ─────────────────────────────
+// GRAVEL & ROADS
+// ─────────────────────────────
+function calcGravel() {
+  const w    = parseFloat(document.getElementById('gr-wid').value)    || 0;
+  const L    = parseFloat(document.getElementById('gr-len').value)    || 0;
+  const d    = parseFloat(document.getElementById('gr-dep').value)    || 0;
+  const load = parseFloat(document.getElementById('gr-load').value)   || 1;
+  const tpc  = parseFloat(document.getElementById('gr-tpcuyd').value) || 1.4;
+  const cuyd = (w * L * (d / 12)) / 27;
+  const loads = cuyd / load;
+  const tons  = cuyd * tpc;
+  document.getElementById('gr-tbody').innerHTML = `
+    <tr class="highlight"><td>Cubic yards</td><td style="text-align:right">${cuyd.toFixed(1)}</td></tr>
+    <tr><td>Loads needed</td><td style="text-align:right">${loads.toFixed(1)}</td></tr>
+    <tr><td>Tons</td><td style="text-align:right">${tons.toFixed(1)}</td></tr>
+  `;
+}
+
+// ─────────────────────────────
+// LOANS
+// ─────────────────────────────
+function loanPayment(pv, rate, n, ppy) {
+  const r = rate / 100 / ppy;
+  const nTotal = n * ppy;
+  if (r === 0) return pv / nTotal;
+  return pv * r * Math.pow(1 + r, nTotal) / (Math.pow(1 + r, nTotal) - 1);
+}
+function calcLoans() {
+  const a1 = parseFloat(document.getElementById('ln1-amt').value)  || 0;
+  const r1 = parseFloat(document.getElementById('ln1-rate').value) || 0;
+  const t1 = parseFloat(document.getElementById('ln1-term').value) || 1;
+  const p1 = parseInt(document.getElementById('ln1-ppy').value)    || 12;
+  const a2 = parseFloat(document.getElementById('ln2-amt').value)  || 0;
+  const r2 = parseFloat(document.getElementById('ln2-rate').value) || 0;
+  const t2 = parseFloat(document.getElementById('ln2-term').value) || 1;
+  const p2 = parseInt(document.getElementById('ln2-ppy').value)    || 12;
+  const pmt1   = loanPayment(a1, r1, t1, p1);
+  const pmt2   = loanPayment(a2, r2, t2, p2);
+  const total1 = pmt1 * t1 * p1;
+  const total2 = pmt2 * t2 * p2;
+  const int1   = total1 - a1;
+  const int2   = total2 - a2;
+  const fmt = v => '$' + Math.round(v).toLocaleString();
+  document.getElementById('ln-tbody').innerHTML = `
+    <tr><td style="color:var(--muted)">Payment</td><td style="text-align:right;color:var(--cream)">$${pmt1.toFixed(2)}</td><td style="text-align:right;color:var(--cream)">$${pmt2.toFixed(2)}</td></tr>
+    <tr><td style="color:var(--muted)">Total paid</td><td style="text-align:right;color:var(--cream)">${fmt(total1)}</td><td style="text-align:right;color:var(--cream)">${fmt(total2)}</td></tr>
+    <tr class="highlight"><td>Total interest</td><td style="text-align:right">${fmt(int1)}</td><td style="text-align:right">${fmt(int2)}</td></tr>
+    <tr><td style="color:var(--muted)">Savings vs other</td><td style="text-align:right;color:${int1<int2?'#6fba6f':'var(--muted)'}">${int1<int2?fmt(int2-int1):'—'}</td><td style="text-align:right;color:${int2<int1?'#6fba6f':'var(--muted)'}">${int2<int1?fmt(int1-int2):'—'}</td></tr>
+  `;
+}
+
+// ─────────────────────────────
+// RETIREMENT SAVINGS
+// ─────────────────────────────
+function calcRetirement() {
+  const curAge  = parseInt(document.getElementById('ret-age').value)     || 0;
+  const retAge  = parseInt(document.getElementById('ret-retage').value)  || 0;
+  const savings = parseFloat(document.getElementById('ret-savings').value) || 0;
+  const annual  = parseFloat(document.getElementById('ret-annual').value)  || 0;
+  const rate    = parseFloat(document.getElementById('ret-rate').value) / 100 || 0.07;
+  const years   = Math.max(0, retAge - curAge);
+  let fv = savings * Math.pow(1 + rate, years);
+  for (let i = 0; i < years; i++) fv += annual * Math.pow(1 + rate, i);
+  const contrib = savings + annual * years;
+  document.getElementById('ret-result').textContent  = '$' + Math.round(fv).toLocaleString();
+  document.getElementById('ret-years').textContent   = years;
+  document.getElementById('ret-contrib').textContent = '$' + Math.round(contrib).toLocaleString();
+}
+
+// ─────────────────────────────
+// FORWARDER
+// ─────────────────────────────
+function calcForwarder() {
+  const truck = parseFloat(document.getElementById('fw-truck').value) || 1;
+  const load  = parseFloat(document.getElementById('fw-load').value)  || 1;
+  const cycle = parseFloat(document.getElementById('fw-cycle').value) || 1;
+  const tripsPerLoad = Math.ceil(truck / load);
+  const minsPerTruck = tripsPerLoad * cycle;
+  const loadsPerHr   = 60 / minsPerTruck;
+  const hrsPerLoad   = minsPerTruck / 60;
+  document.getElementById('fw-result').textContent = loadsPerHr.toFixed(3);
+  document.getElementById('fw-hrs').textContent    = hrsPerLoad.toFixed(2);
+}
+
+// ─────────────────────────────
+// GRAPPLE SKIDDER
+// ─────────────────────────────
+function calcGrapple() {
+  const truck = parseFloat(document.getElementById('gp-truck').value) || 1;
+  const bunch = parseFloat(document.getElementById('gp-bunch').value) || 1;
+  const cycle = parseFloat(document.getElementById('gp-cycle').value) || 1;
+  const hitchesPerLoad = Math.ceil(truck / bunch);
+  const minsPerTruck   = hitchesPerLoad * cycle;
+  const loadsPerHr     = 60 / minsPerTruck;
+  const hrsPerLoad     = minsPerTruck / 60;
+  document.getElementById('gp-result').textContent = loadsPerHr.toFixed(3);
+  document.getElementById('gp-hrs').textContent    = hrsPerLoad.toFixed(2);
+}
+
+// ── INIT ──
+calcLogVol();
+calcBMPDrain();
+</script>
+</body>
+</html>
