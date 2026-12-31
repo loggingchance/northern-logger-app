@@ -753,7 +753,8 @@ body {
             <div class="result-item"><div class="result-item-label">MBF</div><div class="result-item-val" id="lv-mbf">—</div></div>
           </div>
         </div>
-        <div class="source-note">Doyle: (D−4)²×L/16 &nbsp;|&nbsp; Scribner Decimal C tables &nbsp;|&nbsp; International ¼" formula &nbsp;|&nbsp; Vermont rule</div>
+        <div class="source-note">Doyle: (D−4)²×L/16 &nbsp;|&nbsp; Scribner Decimal C tables &nbsp;|&nbsp; International ¼" formula estimate &nbsp;|&nbsp; Vermont rule</div>
+        <div class="source-note">International ¼&quot;: <a href="https://www.fs.usda.gov/fmsc/ftp/measure/volume/docs/VolumeEstimatorHandbook.pdf#page=127" target="_blank" rel="noopener">USFS formula estimate</a>, assuming ½&quot; taper per 4 ft. Formal scale tables may differ; logs longer than 20 ft require measured segments for formal scaling.</div>
       </div>
 
       <div class="tool-card" onclick="toggleCalc('log-prices')">
@@ -771,7 +772,7 @@ body {
           </div>
         </div>
         <div class="field">
-          <label class="field-label">Small-end diameter</label>
+          <label class="field-label">Small-end diameter (inside bark)</label>
           <div class="stepper">
             <button class="stepper-btn" onclick="stepVal('lp-dia',-1,5,30)">−</button>
             <input class="stepper-val" id="lp-dia" type="number" value="14" min="5" max="30" oninput="calcLogPrices()">
@@ -819,6 +820,7 @@ body {
             <tbody id="lp-tbody"></tbody>
           </table>
         </div>
+        <div class="source-note">International ¼&quot;: <a href="https://www.fs.usda.gov/fmsc/ftp/measure/volume/docs/VolumeEstimatorHandbook.pdf#page=127" target="_blank" rel="noopener">USFS formula estimate</a>, assuming ½&quot; taper per 4 ft. Formal scale tables may differ; logs longer than 20 ft require measured segments for formal scaling.</div>
       </div>
 
       <div class="tool-card" onclick="toggleCalc('cord-weight')">
@@ -1976,15 +1978,15 @@ function logBF(rule, d, L) {
 function scribnerBF(d, L) {
   return Math.max(0, (0.79 * d * d - 2 * d - 4) * L / 16);
 }
-// International 1/4" (standard formula)
+// International 1/4" gross log-volume estimate.
+// USDA Forest Service Timber Volume Estimator Handbook, FSH 2409.12a,
+// sec. 51.36: small-end diameter inside bark (inches), length (feet).
+// Assumes 1/2 inch of taper per 4 feet. Keep the formula's unrounded
+// estimate for MBF and value; formal scale tables can round differently.
 function intlBF(d, L) {
-  const logs = L / 16;
-  let v = 0;
-  for (let i = 0; i < logs; i++) {
-    const dAdj = d - 0.5 * i;
-    v += 0.22 * dAdj * dAdj - 0.71 * dAdj;
-  }
-  return Math.max(0, v * (16 / L) * L / 16 * L);
+  return Math.max(0,
+    0.049762 * L * d * d + 0.006220 * L * L * d - 0.185476 * L * d
+    + 0.000259 * L * L * L - 0.011592 * L * L + 0.042222 * L);
 }
 // Vermont rule
 function vermontBF(d, L) {
