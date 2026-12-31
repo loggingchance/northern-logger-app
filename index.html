@@ -755,6 +755,7 @@ body {
         </div>
         <div class="source-note">Doyle: (D−4)²×L/16 &nbsp;|&nbsp; Scribner Decimal C tables &nbsp;|&nbsp; International ¼" formula estimate &nbsp;|&nbsp; Vermont rule</div>
         <div class="source-note">International ¼&quot;: <a href="https://www.fs.usda.gov/fmsc/ftp/measure/volume/docs/VolumeEstimatorHandbook.pdf#page=127" target="_blank" rel="noopener">USFS formula estimate</a>, assuming ½&quot; taper per 4 ft. Formal scale tables may differ; logs longer than 20 ft require measured segments for formal scaling.</div>
+        <div class="source-note">Vermont: <a href="https://legislature.vermont.gov/statutes/section/09/073/02693" target="_blank" rel="noopener">9 V.S.A. § 2693</a> estimate using average small-end diameter inside bark, rounded to whole inches (exact half-inch rounded up for this estimate; statute does not specify that tie). Above 12 ft this assumes constant diameter; formal scale requires measuring each 12-ft section and the remainder.</div>
       </div>
 
       <div class="tool-card" onclick="toggleCalc('log-prices')">
@@ -821,6 +822,7 @@ body {
           </table>
         </div>
         <div class="source-note">International ¼&quot;: <a href="https://www.fs.usda.gov/fmsc/ftp/measure/volume/docs/VolumeEstimatorHandbook.pdf#page=127" target="_blank" rel="noopener">USFS formula estimate</a>, assuming ½&quot; taper per 4 ft. Formal scale tables may differ; logs longer than 20 ft require measured segments for formal scaling.</div>
+        <div class="source-note">Vermont: <a href="https://legislature.vermont.gov/statutes/section/09/073/02693" target="_blank" rel="noopener">9 V.S.A. § 2693</a> estimate using average small-end diameter inside bark, rounded to whole inches (exact half-inch rounded up for this estimate; statute does not specify that tie). Above 12 ft this assumes constant diameter; formal scale requires measuring each 12-ft section and the remainder.</div>
       </div>
 
       <div class="tool-card" onclick="toggleCalc('cord-weight')">
@@ -1988,9 +1990,13 @@ function intlBF(d, L) {
     0.049762 * L * d * d + 0.006220 * L * L * d - 0.185476 * L * d
     + 0.000259 * L * L * L - 0.011592 * L * L + 0.042222 * L);
 }
-// Vermont rule
+// Vermont rule estimate: 9 V.S.A. § 2693 (12-foot section = D × D/2).
+// Round positive diameters to whole inches; for the statute's unspecified
+// exact half-inch case, round up for this estimate. With only one diameter
+// input, assume constant diameter across longer logs (no assumed taper).
 function vermontBF(d, L) {
-  return Math.max(0, (d * d * L) / 18);
+  const D = Math.round(d);
+  return Math.max(0, D * (D / 2) * (L / 12));
 }
 
 function calcLogVol() {
